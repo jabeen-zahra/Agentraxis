@@ -46,3 +46,6 @@ logs/
 coverage/
 htmlcov/
 .coverage
+
+# ---- Archived v1 implementation (kept locally, not part of the tree) ----
+.attic/
