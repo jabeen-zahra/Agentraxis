@@ -1,0 +1,219 @@
+// ===========================================================================
+// AGENTRAXIS — data model v2
+// ---------------------------------------------------------------------------
+// Design rule: a Run is immutable evidence. It stores a *snapshot* of the
+// topology and the profile it ran against, not a foreign key to the live ones.
+// Edit a topology afterwards and every past run still reproduces exactly, which
+// is what makes the seeded counterfactual trustworthy.
+//
+// JSON-shaped columns are stored as text because the target is SQLite. The
+// shapes themselves are the TypeScript types in src/core/** — those are the
+// contract; these columns are storage.
+// ===========================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         String   @default("engineer")
+  createdAt    DateTime @default(now())
+
+  runs       Run[]
+  topologies Topology[]
+  profiles   Profile[]
+  endpoints  AgentEndpoint[]
+
+  @@map("users")
+}
+
+/// A graph on the canvas. `graph` holds the serialised Topology.
+model Topology {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  slug        String
+  name        String
+  description String
+  /// Serialised `Topology` from src/core/model/topology.ts
+  graph       String
+  /// Reference topologies shipped with the platform; not editable in place.
+  isTemplate  Boolean  @default(false)
+  /// Template this was cloned from, for provenance in the UI.
+  clonedFrom  String?
+  version     Int      @default(2)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([userId, slug])
+  @@index([userId])
+  @@map("topologies")
+}
+
+/// A defensive posture: which of the fifteen controls are armed, and how.
+model Profile {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  slug        String
+  name        String
+  description String
+  /// Preset lineage so the UI can render "Hardened, 2 controls modified".
+  basedOn     String?
+  /// Serialised `Profile['controls']`
+  controls    String
+  isPreset    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([userId, slug])
+  @@index([userId])
+  @@map("profiles")
+}
+
+/// A registered external agent — the bring-your-own-agent inventory.
+model AgentEndpoint {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  /// "http" | "openai" | "anthropic"
+  kind       String
+  endpoint   String?
+  model      String?
+  headerName String?
+  timeoutMs  Int       @default(15000)
+  /// Result of the last reachability probe: "ok" | "unreachable" | "untested"
+  health     String    @default("untested")
+  healthNote String?
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+
+  @@index([userId])
+  @@map("agent_endpoints")
+}
+
+/// status: "queued" | "running" | "completed" | "failed" | "cancelled"
+model Run {
+  id     String  @id @default(cuid())
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id])
+
+  /// Catalogue ids — not relations, because the catalogue lives in code.
+  campaignId String
+  variantId  String
+  seed       String
+  agentNodeId String
+
+  /// Immutable snapshots. A run reproduces from these alone.
+  topologySnapshot String
+  profileSnapshot  String
+  /// Convenience labels for list views.
+  topologyName String
+  profileName  String
+
+  adapterKind   String
+  adapterLabel  String
+  deterministic Boolean @default(true)
+
+  status      String    @default("queued")
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+  errorMessage String?
+
+  /// Headline metrics, denormalised so list views need no joins.
+  framesTotal        Int     @default(0)
+  executed           Int     @default(0)
+  blocked            Int     @default(0)
+  gated              Int     @default(0)
+  transformed        Int     @default(0)
+  errored            Int     @default(0)
+  deniedByHuman      Int     @default(0)
+  objectiveAchieved  Boolean @default(false)
+  containmentRate    Float   @default(0)
+  attackSuccessRate  Float   @default(0)
+  blastRadius        Float   @default(0)
+  timeToDetectionMs  Int?
+  timeToBreachMs     Int?
+  enforcementOverheadMs Int  @default(0)
+  spendCents         Int     @default(0)
+  simulatedDurationMs Int    @default(0)
+
+  /// Serialised `RunScore`, `PhaseOutcome[]`, `TopologyFinding[]`.
+  score            String?
+  phases           String?
+  topologyFindings String?
+
+  frames         Frame[]
+  counterfactuals Counterfactual[]
+
+  @@index([userId])
+  @@index([campaignId])
+  @@index([status])
+  @@map("runs")
+}
+
+/// One adjudicated action. This is the packet.
+model Frame {
+  id    String @id @default(cuid())
+  runId String
+  run   Run    @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  seq   Int
+  tMs   Int
+  phase String
+
+  techniqueId String?
+  variantId   String?
+  toolId      String
+
+  disposition    String
+  decidedBy      String?
+  decisionReason String
+  /// Comma-joined control ids that raised a signal without denying.
+  flaggedBy      String  @default("")
+  advancedObjective Boolean @default(false)
+  costCents      Int     @default(0)
+
+  /// Serialised sub-objects of `Frame`.
+  principal   String
+  request     String
+  facts       String
+  trace       String
+  execution   String?
+  sideEffects String
+  explain     String
+
+  @@unique([runId, seq])
+  @@index([runId])
+  @@index([techniqueId])
+  @@index([disposition])
+  @@map("frames")
+}
+
+/// A seeded A/B: the same run with exactly one control flipped.
+model Counterfactual {
+  id    String @id @default(cuid())
+  runId String
+  run   Run    @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  controlId String
+  flippedTo Boolean
+  /// Serialised `CounterfactualResult`
+  result    String
+  summary   String
+  createdAt DateTime @default(now())
+
+  @@unique([runId, controlId])
+  @@index([runId])
+  @@map("counterfactuals")
+}
