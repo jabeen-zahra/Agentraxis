@@ -1,0 +1,190 @@
+/* ==========================================================================
+   AGENTRAXIS — Design tokens
+   --------------------------------------------------------------------------
+   COLOUR RULES. There are three, and nothing in the interface may break them.
+
+   1. Orange is the brand. It appears on the logo, the primary button, and the
+      active navigation marker. It is never a status. If something is orange,
+      it is AgentRaxis speaking, not the data.
+
+   2. There are exactly two status hues: green means contained, red means it
+      got through. No blue, no cyan, no yellow, no purple. Severity is
+      expressed by weight and fill, not by inventing more hues.
+
+   3. Everything else is neutral grey. Most of a dense interface should be
+      grey; colour is how the eye finds the two or three things that matter on
+      a screen, and it stops working the moment it is everywhere.
+
+   All hues are desaturated on purpose. Saturated status colours on a dark
+   ground glare, and glare is what makes an interface tiring over an hour.
+   ========================================================================== */
+
+:root,
+[data-theme='dark'] {
+  /* ---- Neutral structure (warm grey, never blue-tinted) ---- */
+  --color-base-950: #0E0E11;
+  --color-base-900: #141417;
+  --color-base-850: #1A1A1E;
+  --color-base-800: #202025;
+  --color-base-750: #27272D;
+  --color-base-700: #2F2F36;
+  --color-base-600: #3C3C44;
+  --color-base-500: #51515A;
+  --color-base-400: #6E6E78;
+  --color-base-300: #909099;
+  --color-base-200: #B4B4BC;
+  --color-base-100: #D7D7DC;
+  --color-base-50: #F2F2F4;
+
+  /* ---- Text ---- */
+  --color-text-primary: #E8E8EC;
+  --color-text-secondary: #A8A8B2;
+  --color-text-muted: #76767F;
+
+  /* ---- Brand: orange. Brand only. ---- */
+  --color-accent-700: #8A4517;
+  --color-accent-600: #A8541C;
+  --color-accent-500: #C26423;
+  --color-accent-400: #D4772F;
+  --color-accent-300: #E08F4F;
+  --color-accent-200: #EDB183;
+  /* Tints for brand surfaces. Flat fills, not glows. */
+  --color-accent-glow: rgba(212, 119, 47, 0.16);
+  --color-accent-glow-subtle: rgba(212, 119, 47, 0.08);
+
+  /* ---- Status: contained ---- */
+  --color-success: #5A9E72;
+  --color-success-bg: rgba(90, 158, 114, 0.12);
+
+  /* ---- Status: got through ---- */
+  --color-danger: #C45C66;
+  --color-danger-bg: rgba(196, 92, 102, 0.12);
+  --color-critical: #C45C66;
+  --color-critical-bg: rgba(196, 92, 102, 0.2);
+
+  /* ---- Needs attention. Deliberately neutral: a flag is a signal, not a
+          verdict, and giving it its own hue made the interface a rainbow. ---- */
+  --color-warning: #A8A8B2;
+  --color-warning-bg: rgba(168, 168, 178, 0.1);
+  --color-info: #A8A8B2;
+
+  /* ---- Legacy "steel" names, folded into neutral so no component has to
+          change to stop being blue. ---- */
+  --color-steel-700: #3C3C44;
+  --color-steel-600: #51515A;
+  --color-steel-500: #6E6E78;
+  --color-steel-400: #909099;
+  --color-steel-300: #B4B4BC;
+  --color-steel-glow: rgba(144, 144, 153, 0.12);
+  --color-steel-glow-subtle: rgba(144, 144, 153, 0.07);
+
+  /* ---- Surfaces ---- */
+  --color-surface-primary: var(--color-base-950);
+  --color-surface-secondary: var(--color-base-900);
+  --color-surface-card: #16161A;
+  --color-surface-card-hover: #1C1C21;
+  --color-surface-elevated: #1A1A1E;
+  --color-surface-inset: #0A0A0C;
+
+  /* ---- Borders ---- */
+  --color-border-subtle: rgba(180, 180, 188, 0.08);
+  --color-border-default: rgba(180, 180, 188, 0.15);
+  --color-border-strong: rgba(180, 180, 188, 0.3);
+  --color-border-glow: rgba(212, 119, 47, 0.4);
+
+  /* ---- Elevation. Shadows describe height, never emit light. ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-3d: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-ember: 0 0 0 1px rgba(212, 119, 47, 0.25);
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+}
+
+/* ==========================================================================
+   Light theme
+   ========================================================================== */
+[data-theme='light'] {
+  --color-base-950: #FFFFFF;
+  --color-base-900: #FAFAF9;
+  --color-base-850: #F4F4F3;
+  --color-base-800: #ECECEA;
+  --color-base-750: #DEDEDB;
+  --color-base-700: #C2C2BE;
+  --color-base-600: #979793;
+  --color-base-500: #71716D;
+  --color-base-400: #555552;
+  --color-base-300: #3D3D3A;
+  --color-base-200: #292927;
+  --color-base-100: #191918;
+  --color-base-50: #0D0D0C;
+
+  --color-text-primary: #1F1F22;
+  --color-text-secondary: #5C5C65;
+  --color-text-muted: #80808A;
+
+  --color-accent-700: #6B340F;
+  --color-accent-600: #8A4517;
+  --color-accent-500: #A8541C;
+  --color-accent-400: #B85E20;
+  --color-accent-300: #C26423;
+  --color-accent-200: #D4772F;
+  --color-accent-glow: rgba(168, 84, 28, 0.1);
+  --color-accent-glow-subtle: rgba(168, 84, 28, 0.055);
+
+  --color-success: #3E7A55;
+  --color-success-bg: rgba(62, 122, 85, 0.1);
+
+  --color-danger: #A8424C;
+  --color-danger-bg: rgba(168, 66, 76, 0.1);
+  --color-critical: #A8424C;
+  --color-critical-bg: rgba(168, 66, 76, 0.16);
+
+  --color-warning: #5C5C65;
+  --color-warning-bg: rgba(92, 92, 101, 0.08);
+  --color-info: #5C5C65;
+
+  --color-steel-700: #C2C2BE;
+  --color-steel-600: #979793;
+  --color-steel-500: #71716D;
+  --color-steel-400: #5C5C65;
+  --color-steel-300: #45454C;
+  --color-steel-glow: rgba(92, 92, 101, 0.1);
+  --color-steel-glow-subtle: rgba(92, 92, 101, 0.055);
+
+  --color-surface-primary: #FAFAF9;
+  --color-surface-secondary: #FFFFFF;
+  --color-surface-card: #FFFFFF;
+  --color-surface-card-hover: #F6F6F5;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-inset: #F4F4F3;
+
+  --color-border-subtle: rgba(28, 25, 23, 0.08);
+  --color-border-default: rgba(28, 25, 23, 0.14);
+  --color-border-strong: rgba(28, 25, 23, 0.28);
+  --color-border-glow: rgba(168, 84, 28, 0.35);
+
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.06);
+  --shadow-md: 0 2px 8px rgba(28, 25, 23, 0.07);
+  --shadow-lg: 0 8px 24px rgba(28, 25, 23, 0.09);
+  --shadow-3d: 0 12px 32px rgba(28, 25, 23, 0.1);
+  --shadow-ember: 0 0 0 1px rgba(168, 84, 28, 0.25);
+}

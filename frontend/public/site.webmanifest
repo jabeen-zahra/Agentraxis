@@ -1,0 +1,12 @@
+{
+  "name": "AgentRaxis",
+  "short_name": "AgentRaxis",
+  "description": "Agent security range — build a topology, attach any agent, prove containment.",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "theme_color": "#ED8336",
+  "background_color": "#0D0D10",
+  "display": "standalone",
+  "start_url": "/dashboard"
+}

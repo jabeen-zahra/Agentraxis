@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  /* ---- Structure ---- */
+  --color-base-950: var(--color-base-950);
+  --color-base-900: var(--color-base-900);
+  --color-base-850: var(--color-base-850);
+  --color-base-800: var(--color-base-800);
+  --color-base-750: var(--color-base-750);
+  --color-base-700: var(--color-base-700);
+  --color-base-600: var(--color-base-600);
+  --color-base-500: var(--color-base-500);
+  --color-base-400: var(--color-base-400);
+  --color-base-300: var(--color-base-300);
+  --color-base-200: var(--color-base-200);
+  --color-base-100: var(--color-base-100);
+  --color-base-50: var(--color-base-50);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+
+  /* ---- Brand: Ember ---- */
+  --color-accent-700: var(--color-accent-700);
+  --color-accent-600: var(--color-accent-600);
+  --color-accent-500: var(--color-accent-500);
+  --color-accent-400: var(--color-accent-400);
+  --color-accent-300: var(--color-accent-300);
+  --color-accent-200: var(--color-accent-200);
+  --color-accent-glow: var(--color-accent-glow);
+  --color-accent-glow-subtle: var(--color-accent-glow-subtle);
+
+  /* ---- Control plane: Steel ---- */
+  --color-steel-700: var(--color-steel-700);
+  --color-steel-600: var(--color-steel-600);
+  --color-steel-500: var(--color-steel-500);
+  --color-steel-400: var(--color-steel-400);
+  --color-steel-300: var(--color-steel-300);
+  --color-steel-glow: var(--color-steel-glow);
+  --color-steel-glow-subtle: var(--color-steel-glow-subtle);
+
+  /* ---- Semantic ---- */
+  --color-success: var(--color-success);
+  --color-success-bg: var(--color-success-bg);
+  --color-warning: var(--color-warning);
+  --color-warning-bg: var(--color-warning-bg);
+  --color-danger: var(--color-danger);
+  --color-danger-bg: var(--color-danger-bg);
+  --color-critical: var(--color-critical);
+  --color-critical-bg: var(--color-critical-bg);
+  --color-info: var(--color-info);
+
+  /* ---- Surfaces & borders ---- */
+  --color-surface-primary: var(--color-surface-primary);
+  --color-surface-secondary: var(--color-surface-secondary);
+  --color-surface-card: var(--color-surface-card);
+  --color-surface-card-hover: var(--color-surface-card-hover);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-inset: var(--color-surface-inset);
+
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-default: var(--color-border-default);
+  --color-border-strong: var(--color-border-strong);
+  --color-border-glow: var(--color-border-glow);
+
+  /* ---- Type ---- */
+  /* The OS UI face. Nothing to download, nothing to recognise. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* ---- Type scale ----------------------------------------------------
+     Six steps, and only six. Arbitrary per-element sizes are what made the
+     interface tiring to read: fourteen near-identical values between 8.5 and
+     15px, none of them quite a reading size.
+
+     micro  badges and numeric chips only — never a sentence
+     xs     metadata, column labels, mono annotations
+     sm     secondary UI text, dense table cells
+     base   body. Anything a person actually reads lives here
+     md     card titles, emphasis
+     lg     sub-headings
+     ------------------------------------------------------------------- */
+  --text-micro: 11px;
+  --text-micro--line-height: 1.35;
+  --text-xs: 12px;
+  --text-xs--line-height: 1.45;
+  --text-sm: 13px;
+  --text-sm--line-height: 1.55;
+  --text-base: 14px;
+  --text-base--line-height: 1.65;
+  --text-md: 15px;
+  --text-md--line-height: 1.6;
+  --text-lg: 17px;
+  --text-lg--line-height: 1.45;
+  --text-xl: 20px;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 25px;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 32px;
+  --text-3xl--line-height: 1.15;
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-full: var(--radius-full);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-3d: var(--shadow-3d);
+  --shadow-ember: var(--shadow-ember);
+
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-8: var(--space-8);
+  --spacing-10: var(--space-10);
+  --spacing-12: var(--space-12);
+  --spacing-16: var(--space-16);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prose columns stay readable: long lines are as tiring as small type. */
+p {
+  max-width: 76ch;
+}
+
+/* Headings differ from body by weight and spacing, not by typeface. */
+h1, h2, h3, h4 {
+  font-weight: 600;
+  letter-spacing: -0.011em;
+}
+
+/* --------------------------------------------------------------------------
+   Surfaces
+
+   Flat. A panel is distinguished from the page by a one-pixel border and a
+   small step in background, not by frosted glass and a coloured shadow. The
+   blur was expensive to paint and it made every panel look like the same
+   template.
+   -------------------------------------------------------------------------- */
+.perspective-1200 { perspective: 1200px; }
+.preserve-3d { transform-style: preserve-3d; }
+
+.glass-panel,
+.glass-panel-3d {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-default);
+}
+
+/* Recessed well: payload viewers, consoles, anything you read rather than act on. */
+.inset-well {
+  background: var(--color-surface-inset);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+/* --------------------------------------------------------------------------
+   Canvas substrates. Only the topology editor uses these; they are a drawing
+   surface, not page decoration.
+   -------------------------------------------------------------------------- */
+.cyber-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(180, 180, 188, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(180, 180, 188, 0.035) 1px, transparent 1px);
+}
+
+[data-theme="light"] .cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(28, 25, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 25, 23, 0.04) 1px, transparent 1px);
+}
+
+.blueprint-dots {
+  background-size: 20px 20px;
+  background-image: radial-gradient(circle, rgba(180, 180, 188, 0.1) 1px, transparent 1px);
+}
+
+[data-theme="light"] .blueprint-dots {
+  background-image: radial-gradient(circle, rgba(28, 25, 23, 0.12) 1px, transparent 1px);
+}
+
+/* Tabular figures wherever one number is compared against another. */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* --------------------------------------------------------------------------
+   Focus & scrollbars
+   -------------------------------------------------------------------------- */
+*:focus-visible {
+  outline: 2px solid var(--color-accent-400);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-base-700);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-base-600); }
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-base-700) transparent;
+}
+
+/* Keep browser autofill from punching a white hole through the theme. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #17171C inset !important;
+  -webkit-text-fill-color: #ECECEF !important;
+  caret-color: #ECECEF !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+[data-theme="light"] input:-webkit-autofill,
+[data-theme="light"] input:-webkit-autofill:hover,
+[data-theme="light"] input:-webkit-autofill:focus,
+[data-theme="light"] input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  -webkit-text-fill-color: #1D1D22 !important;
+  caret-color: #1D1D22 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
