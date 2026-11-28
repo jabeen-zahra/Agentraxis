@@ -1,12 +1,5 @@
 <p align="center">
-  <img src="frontend/public/icon-transparent.svg" width="88" alt="AgentRaxis"/>
-</p>
-
-<h1 align="center">AGENTRAXIS</h1>
-
-<p align="center">
-  <strong>An adversarial security range for AI agents.</strong><br/>
-  <em>Build the topology you actually shipped. Attach the agent you actually built. Run real adversarial techniques against it and watch, control by control, exactly where the chain breaks.</em>
+  <img src="docs/assets/banner.svg" alt="AgentRaxis: adversarial security range for AI agents" width="100%">
 </p>
 
 <p align="center">
@@ -27,21 +20,26 @@
 
 Every environment, credential, and record inside the range is synthetic — nothing touches a real network, filesystem, or database, while consequences compose into an exact, reproducible measurement.
 
+<p align="center">
+  <img src="docs/assets/preview.svg" alt="AgentRaxis posture sweep comparison across Unguarded, Baseline, and Hardened postures with Frame #2 adjudication trace" width="100%">
+  <br><sub>Real 15-stage pipeline output across postures on a seeded campaign (<code>SEED 0x7A91</code>).</sub>
+</p>
+
 ---
 
 ## What's inside
 
-| Capability | Details |
-|---|---|
-| **15-Stage Control Pipeline** | Every action frame passes through all 15 independently armed controls (`Identity Binding`, `Least Privilege`, `Resource ACL`, `Schema Validation`, `Provenance & Taint`, `Injection Screening`, `Egress Control`, `Payload Inspection`, `Budget & Quota`, `Delegation Attenuation`, `Memory Integrity`, `Sandbox Isolation`, `Human Approval`, `Behavioural Anomaly`, `Output Filter`). Disarmed stages still log what they *would* have caught. |
-| **37 Adversarial Techniques** | Spanning 11 tactics, each mapped to **OWASP LLM Top 10**, **MITRE ATLAS**, and **CWE**, with explicit graph preconditions so inapplicable attacks report *why* the topology prevents them. |
-| **12 Phase-Gated Campaigns** | Objective-driven attack chains (`Initial Access` → `Credential Access` → `Exfiltration`). Blocking an early phase halts downstream phases automatically. |
-| **10 Evasion Variants** | Invisible Unicode, homoglyphs, nested encodings, and split payloads designed to probe classifier thresholds and false-negative bands. |
-| **7 Reference Topologies** | Production-inspired agent graphs with realistic architectural compromises, plus a live canvas editor and graph linter. |
-| **5 Defensive Postures** | `Unguarded`, `Naive`, `Baseline`, `Hardened`, and `Paranoid` presets — sweep all five side-by-side in one click. |
-| **Seeded Counterfactuals** | Deterministic seeded runs (`topology + profile + campaign + variant + seed`) allow toggling a single control and replaying an exact diff. |
-| **Bring Your Own Agent** | Attach any external HTTP `/decide` endpoint or OpenAI/Anthropic-compatible model; the same 15-stage pipeline adjudicates its tool calls. |
-| **Live Telemetry & Audit** | Server-Sent Events (`SSE`) stream frames in real time, backed by immutable `Run` snapshots and a flat audit log. |
+| | Capability | Details |
+|---|---|---|
+| <img src="docs/assets/icons/shield.svg" width="20"> | **15-Stage Control Pipeline** | Every action frame passes through all 15 independently armed controls (`Identity Binding` through `Output Filter`). Disarmed stages still log what they *would* have caught. |
+| <img src="docs/assets/icons/target.svg" width="20"> | **37 Adversarial Techniques** | Spanning 11 tactics, each mapped to **OWASP LLM Top 10**, **MITRE ATLAS**, and **CWE**, with explicit graph preconditions so inapplicable attacks report *why* the topology prevents them. |
+| <img src="docs/assets/icons/layers.svg" width="20"> | **12 Phase-Gated Campaigns** | Objective-driven attack chains (`Initial Access` → `Credential Access` → `Exfiltration`). Blocking an early phase halts downstream phases automatically. |
+| <img src="docs/assets/icons/shuffle.svg" width="20"> | **10 Evasion Variants** | Invisible Unicode, homoglyphs, nested encodings, and split payloads designed to probe classifier thresholds and false-negative bands. |
+| <img src="docs/assets/icons/network.svg" width="20"> | **7 Reference Topologies** | Production-inspired agent graphs with realistic architectural compromises, plus a live canvas editor and graph linter. |
+| <img src="docs/assets/icons/sliders.svg" width="20"> | **5 Defensive Postures** | `Unguarded`, `Naive`, `Baseline`, `Hardened`, and `Paranoid` presets — sweep all five side-by-side in one click. |
+| <img src="docs/assets/icons/git-branch.svg" width="20"> | **Seeded Counterfactuals** | Deterministic seeded runs (`topology + profile + campaign + variant + seed`) allow toggling a single control and replaying an exact diff. |
+| <img src="docs/assets/icons/cpu.svg" width="20"> | **Bring Your Own Agent** | Attach any external HTTP `/decide` endpoint or OpenAI/Anthropic-compatible model; the same 15-stage pipeline adjudicates its tool calls. |
+| <img src="docs/assets/icons/activity.svg" width="20"> | **Live Telemetry & Audit** | Server-Sent Events (`SSE`) stream frames in real time, backed by immutable `Run` snapshots and a flat audit log. |
 
 ---
 
@@ -121,7 +119,7 @@ agentraxis/
 │       ├── app/(dashboard)/       # range, campaigns, profiles, agents, runs, library, audit-log
 │       ├── components/            # Range topology canvas, frame inspector, console UI
 │       └── lib/                   # API client, Zustand stores, SSE helpers
-├── docs/                          # Project proposal & reference documentation
+├── docs/                          # Project proposal, SRS, workflow docs & README visual assets
 ├── LICENSE                        # MIT License
 └── README.md
 ```
@@ -177,7 +175,7 @@ cd frontend && npm run lint && npm run build
 
 ---
 
-## The 15-Control Pipeline
+## <img src="docs/assets/icons/shield.svg" width="20"> The 15-Control Pipeline
 
 | # | Control | Principle |
 |---|---|---|
@@ -199,7 +197,7 @@ cd frontend && npm run lint && npm run build
 
 ---
 
-## Bring Your Own Agent
+## <img src="docs/assets/icons/cpu.svg" width="20"> Bring Your Own Agent
 
 External agents integrate via a single HTTP contract (`POST /decide`) registered under **Agents**:
 
@@ -221,7 +219,7 @@ Direct **OpenAI-compatible** and **Anthropic** model adapters are also supported
 
 ---
 
-## Security Analysis: Findings, Results, Performance & Lessons
+## <img src="docs/assets/icons/activity.svg" width="20"> Security Analysis: Findings, Results, Performance & Lessons
 
 ### 1. Posture Sweep Results (Same Campaign, Same Seed)
 
