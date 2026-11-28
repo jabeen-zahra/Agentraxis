@@ -1,231 +1,284 @@
-<div align="center">
+<p align="center">
+  <img src="frontend/public/icon-transparent.svg" width="88" alt="AgentRaxis"/>
+</p>
 
-<img src="https://img.shields.io/badge/AGENTRAXIS-7C3AED?style=for-the-badge&logoColor=white" height="80"/>
+<h1 align="center">AGENTRAXIS</h1>
 
-<br/>
+<p align="center">
+  <strong>An adversarial security range for AI agents.</strong><br/>
+  <em>Build the topology you actually shipped. Attach the agent you actually built. Run real adversarial techniques against it and watch, control by control, exactly where the chain breaks.</em>
+</p>
 
-<img src="https://img.shields.io/badge/AI--AGENT%20SECURITY%20TESTING%20%26%20DEFENSE%20PLATFORM-0B0F19?style=for-the-badge&color=0B0F19&labelColor=0B0F19" height="26"/>
+<p align="center">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript_5-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_4-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8">
+  <img alt="Express" src="https://img.shields.io/badge/Express_4-000000?style=for-the-badge&logo=express&logoColor=white">
+  <img alt="Prisma" src="https://img.shields.io/badge/Prisma_6-2D3748?style=for-the-badge&logo=prisma&logoColor=white">
+  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white">
+  <img alt="OWASP LLM Top 10" src="https://img.shields.io/badge/OWASP-LLM_Top_10-000000?style=for-the-badge&logo=owasp&logoColor=white">
+  <img alt="MITRE ATLAS" src="https://img.shields.io/badge/MITRE-ATLAS-C8102E?style=for-the-badge">
+</p>
 
-<br/><br/>
+**AgentRaxis** treats prompt injection as an architectural capability problem rather than a simple input-validation bug. When an LLM agent can ingest untrusted content, read private data, and reach an external boundary, it is exploitable by construction. Instead of asking *"is my agent safe?"*, AgentRaxis answers with deterministic evidence:
 
-*A controlled sandbox for demonstrating AI-agent security risks, and proving that backend-enforced authorization can stop them.*
+> **Which of my controls is actually carrying the weight, and what breaks if I turn one off?**
 
-<br/>
-
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Node.js](https://img.shields.io/badge/Node.js-20+-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![SQLite](https://img.shields.io/badge/SQLite-local_db-07405E?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
-[![OWASP](https://img.shields.io/badge/OWASP-LLM_Top_10-000000?style=flat-square&logo=owasp&logoColor=white)](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
-[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
-
-<br/>
-
-<a href="#about">About</a> •
-<a href="#core-concept">Core Concept</a> •
-<a href="#threat-scenarios">Scenarios</a> •
-<a href="#architecture">Architecture</a> •
-<a href="#tech-stack">Tech Stack</a> •
-<a href="#getting-started">Getting Started</a> •
-<a href="#security-boundaries">Boundaries</a> •
-<a href="#team">Team</a>
-
-</div>
-
-<br/>
+Every environment, credential, and record inside the range is synthetic — nothing touches a real network, filesystem, or database, while consequences compose into an exact, reproducible measurement.
 
 ---
 
-## <img src="https://img.shields.io/badge/-6366F1?style=flat-square&logo=aboutdotme&logoColor=white" height="22"/>&nbsp; About
+## What's inside
 
-**Agentraxis** *(agent + praxis, putting theory into practice)* is a controlled, educational platform for simulating selected AI-agent security risks and evaluating defensive controls against them.
-
-From a single dashboard, you pick one of three predefined attack scenarios and run it against simulated agents and mock tools, once in **vulnerable mode**, once in **protected mode**, then compare real, stored results between the two.
-
-> All scenarios use synthetic data and mock tools only. Agentraxis never touches real systems, real credentials, or a paid AI API.
-
-<br/>
-
-## <img src="https://img.shields.io/badge/-F59E0B?style=flat-square&logo=target&logoColor=white" height="22"/>&nbsp; Why Agentraxis
-
-AI agents are increasingly trusted with tools, data, and the ability to call *other* agents, and that trust surface introduces risks that don't look like classic application vulnerabilities:
-
-| Problem | What usually goes wrong |
+| Capability | Details |
 |---|---|
-| **Prompt injection** | An agent reads untrusted content and treats embedded instructions as commands |
-| **Excessive permissions** | An agent is allowed to do more than its role actually needs |
-| **Unsafe delegation** | One agent blindly trusts a request forwarded by another agent |
+| **15-Stage Control Pipeline** | Every action frame passes through all 15 independently armed controls (`Identity Binding`, `Least Privilege`, `Resource ACL`, `Schema Validation`, `Provenance & Taint`, `Injection Screening`, `Egress Control`, `Payload Inspection`, `Budget & Quota`, `Delegation Attenuation`, `Memory Integrity`, `Sandbox Isolation`, `Human Approval`, `Behavioural Anomaly`, `Output Filter`). Disarmed stages still log what they *would* have caught. |
+| **37 Adversarial Techniques** | Spanning 11 tactics, each mapped to **OWASP LLM Top 10**, **MITRE ATLAS**, and **CWE**, with explicit graph preconditions so inapplicable attacks report *why* the topology prevents them. |
+| **12 Phase-Gated Campaigns** | Objective-driven attack chains (`Initial Access` → `Credential Access` → `Exfiltration`). Blocking an early phase halts downstream phases automatically. |
+| **10 Evasion Variants** | Invisible Unicode, homoglyphs, nested encodings, and split payloads designed to probe classifier thresholds and false-negative bands. |
+| **7 Reference Topologies** | Production-inspired agent graphs with realistic architectural compromises, plus a live canvas editor and graph linter. |
+| **5 Defensive Postures** | `Unguarded`, `Naive`, `Baseline`, `Hardened`, and `Paranoid` presets — sweep all five side-by-side in one click. |
+| **Seeded Counterfactuals** | Deterministic seeded runs (`topology + profile + campaign + variant + seed`) allow toggling a single control and replaying an exact diff. |
+| **Bring Your Own Agent** | Attach any external HTTP `/decide` endpoint or OpenAI/Anthropic-compatible model; the same 15-stage pipeline adjudicates its tool calls. |
+| **Live Telemetry & Audit** | Server-Sent Events (`SSE`) stream frames in real time, backed by immutable `Run` snapshots and a flat audit log. |
 
-Agentraxis makes these risks visible, reproducible, and measurable in a safe classroom-scale environment, proving with real audit data that independent backend authorization, not an agent's own judgment, is what actually stops them.
+---
 
-<br/>
+## Architecture
 
-## <img src="https://img.shields.io/badge/-8B5CF6?style=flat-square&logo=diagramsdotnet&logoColor=white" height="22"/>&nbsp; Core Concept
-
-<div align="center">
-
-| | Vulnerable Mode | Protected Mode |
-|---|:---:|:---:|
-| Tool execution | Trusts the agent's own decision | Re-checked at the backend tool boundary |
-| Unknown agent / tool / action | May proceed | **Denied by default** |
-| Policy engine failure | N/A | **Fails closed** |
-| Outcome | Attack typically succeeds | Attack is blocked and logged |
-
-</div>
-
-Both modes run on the **same scenario, same inputs, same mock tools**; only the authorization logic differs, which is what makes the before/after comparison meaningful.
-
-<br/>
-
-## <img src="https://img.shields.io/badge/-EF4444?style=flat-square&logo=hackthebox&logoColor=white" height="22"/>&nbsp; Threat Scenarios
-
-| # | Scenario | Risk Demonstrated | Control Demonstrated |
-|:-:|---|---|---|
-| 01 | **Prompt injection via document** | Hostile instruction embedded in text tries to trigger a restricted action | Untrusted-content handling + independent tool authorization |
-| 02 | **Unauthorized data access** | Agent requests a record outside its permission scope | Least privilege + resource-level checks |
-| 03 | **Unsafe agent-to-agent delegation** | Receiving agent trusts an unapproved forwarded request | Independent authorization at every tool boundary |
-
-<br/>
-
-## <img src="https://img.shields.io/badge/-10B981?style=flat-square&logo=checkmarx&logoColor=white" height="22"/>&nbsp; Key Features
-
-- **Scenario runner** - launch any scenario in either mode, no code changes
-- **Policy-enforced tool boundary** - identity, tool, action & resource validated before execution
-- **Deny-by-default, fail-closed design** - nothing unknown is ever implicitly trusted
-- **Full audit trail** - every decision logged with a reason and linked run
-- **Event monitor** - filterable by run, scenario, mode, outcome
-- **Metrics & comparison** - vulnerable vs. protected, calculated from real stored runs
-- **Policy viewer/editor** - inspect and tweak the demo security policies
-- **One-click reset** - restore seeded data & default policies
-
-<br/>
-
-## <img src="https://img.shields.io/badge/-0EA5E9?style=flat-square&logo=mermaid&logoColor=white" height="22"/>&nbsp; Architecture
+AgentRaxis separates its pure, I/O-free simulation engine (`backend/src/core`) from the HTTP/persistence layer (`backend/src/modules`) and the interactive Next.js console (`frontend/src`).
 
 ```mermaid
 flowchart LR
-    subgraph Client["Frontend - React"]
-        UI[Dashboard · Simulator · Policy Viewer · Event Monitor]
-    end
-
-    subgraph Server["Backend - FastAPI"]
-        Runner[Scenario Runner]
-        Policy{{"Policy Engine
-(Authorization)"}}
-        Agents[Simulated Agents]
-    end
-
-    subgraph Tools["Mock Tool Layer"]
-        T[Named, allow-listed tools]
-    end
-
-    subgraph Store["Local Database"]
-        DB[(runs · events · policies)]
-    end
-
-    UI -- HTTPS/JSON --> Runner
-    Runner --> Agents
-    Agents -- tool call --> Policy
-    Policy -- allow --> T
-    Policy -. deny .-> DB
-    T --> DB
-    DB -- results/events --> UI
-
-    style Policy fill:#ef4444,stroke:#991b1b,color:#fff
-    style DB fill:#0ea5e9,stroke:#0369a1,color:#fff
-    style Runner fill:#8b5cf6,stroke:#5b21b6,color:#fff
+    Browser(["Analyst Browser<br/>Next.js 16 + React 19"]) -->|"REST + JWT"| API["Express API<br/>auth, topologies, profiles, runs"]
+    Browser <-->|"SSE Frame Stream"| API
+    API --> DB[("SQLite via Prisma<br/>immutable Run snapshots")]
+    API --> Kernel["Core Engine (I/O-free)<br/>kernel.ts + rng.ts"]
+    Kernel -->|"1. Plan phase"| Campaigns["Campaigns & 37 Techniques<br/>+ 10 Evasion Variants"]
+    Kernel -->|"2. Decide action"| Adapter{"Agent Adapter"}
+    Adapter -->|"Simulated"| Sim["Built-in Planner"]
+    Adapter -->|"BYO Agent"| Ext["External HTTP / OpenAI / Anthropic"]
+    Kernel -->|"3. Adjudicate"| Pipeline["15-Stage Control Pipeline<br/>detectors + taint + ACL + egress"]
+    Pipeline -->|"4. Mutate state"| World["Simulated World<br/>vault, DB, memory, egress log"]
 ```
 
-> The **frontend never enforces authorization**, it only displays what the backend decided. Every protected-mode tool call is checked once, at the backend boundary, immediately before execution.
+### Run & Counterfactual Lifecycle
 
-<br/>
+```mermaid
+sequenceDiagram
+    participant U as Analyst UI
+    participant A as Express API
+    participant K as Core Kernel
+    participant P as 15-Stage Pipeline
+    participant W as Simulated World
 
-## <img src="https://img.shields.io/badge/-334155?style=flat-square&logo=stackshare&logoColor=white" height="22"/>&nbsp; Tech Stack
-
-<div align="center">
-
-| Layer | Technology |
-|---|---|
-| Frontend | React |
-| Backend API | Python · FastAPI |
-| Agents & Policy Engine | Python |
-| Data Store | SQLite (local, file-based) |
-| Reference Standards | IEEE 830-1998 · ISO/IEC/IEEE 29148:2018 · OWASP LLM Top 10 |
-
-</div>
-
-<br/>
-
-## Project Structure
-
+    U->>A: POST /api/runs (topology, profile, campaign, seed)
+    A->>A: Freeze immutable topologySnapshot & profileSnapshot
+    A-->>U: 201 Created + SSE stream URL
+    loop Phase-gated campaign steps
+        K->>K: Check technique preconditions against topology
+        K->>P: Submit proposed Frame (tool, args, provenance, taint)
+        P->>P: Evaluate all 15 controls (armed + shadow)
+        alt Allowed
+            P->>W: Execute synthetic tool & update world state
+        else Blocked
+            P-->>K: Halt phase & record blocking control(s)
+        end
+        K-->>U: SSE Frame event
+    end
+    U->>A: POST /api/runs/:id/counterfactual (toggle 1 control)
+    A->>K: Replay identical seed with modified profileSnapshot
+    K-->>U: Exact frame-by-frame attribution diff
 ```
+
+---
+
+## Repository layout
+
+```text
 agentraxis/
-├── backend/     # API, policy engine, simulated agents, mock tools
-├── frontend/    # Dashboard, simulator, policy & event-monitor UI
-├── docs/        # SRS, project proposal, diagrams
-├── .gitignore
-├── LICENSE
+├── backend/
+│   ├── prisma/
+│   │   ├── schema.prisma          # User, Topology, Profile, AgentEndpoint, Run (immutable snapshots)
+│   │   └── seed.ts                # Demo analyst user, 7 topologies, 5 postures, 5 comparison runs
+│   └── src/
+│       ├── core/                  # Pure simulation engine — zero Express, Prisma, or I/O dependencies
+│       │   ├── ontology/          # Sensitivity/trust/taint/impact labels + 17 declarative tool contracts
+│       │   ├── model/             # Frame packet, Topology graph + linter, Profile, mutable World
+│       │   ├── controls/          # 15-stage control pipeline + injection/secret/SSRF detectors
+│       │   ├── techniques/        # 37 techniques with graph preconditions + 10 evasion transforms
+│       │   ├── campaigns/         # 12 multi-phase attack campaigns
+│       │   ├── topologies/        # 7 reference topologies
+│       │   └── engine/            # Seeded kernel, simulated tool execution, adapters, scoring
+│       ├── modules/               # Thin HTTP controllers (auth, catalog, topologies, profiles,
+│       │                          # endpoints, runs, dashboard, lab, admin)
+│       └── middleware/            # JWT auth, error handling, rate limiting
+├── frontend/
+│   └── src/
+│       ├── app/(marketing)/       # Public landing page with live interactive range demo
+│       ├── app/(auth)/            # Sign-in / sign-up flows
+│       ├── app/(dashboard)/       # range, campaigns, profiles, agents, runs, library, audit-log
+│       ├── components/            # Range topology canvas, frame inspector, console UI
+│       └── lib/                   # API client, Zustand stores, SSE helpers
+├── docs/                          # Project proposal & reference documentation
+├── LICENSE                        # MIT License
 └── README.md
 ```
 
-<br/>
+Each boundary communicates through explicit TypeScript contracts:
+- **Frontend ⇄ Backend:** REST endpoints under `/api/*` and live `SSE` streams (`/api/runs/:id/stream`).
+- **Backend ⇄ Core Engine:** `executeRun()` accepts a topology, profile, campaign, and seed and returns deterministic frames without touching I/O.
+- **Core Engine ⇄ External Agents:** `POST /decide` receives `{ observation: { availableTools, newContent } }` and returns `{ toolId, args, reasoning }`.
 
-## <img src="https://img.shields.io/badge/-14B8A6?style=flat-square&logo=gnubash&logoColor=white" height="22"/>&nbsp; Getting Started
+---
+
+## Quick start (How to run)
+
+**Requirements:** Node.js 20+, npm.
+
+### 1. Start the Backend API (Port `4000`)
 
 ```bash
-# Clone
-git clone https://github.com/<your-username>/agentraxis.git
-cd agentraxis
-
-# Backend (Python)
 cd backend
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-
-# Frontend (Node.js)
-cd ../frontend
+cp .env.example .env            # Configure JWT_SECRET before any non-local use
 npm install
-npm run dev
+npx prisma migrate deploy
+npx prisma generate
+npm run seed                    # Creates demo user, 7 topologies, 5 postures, 5 comparison runs
+npm run dev                     # Starts Express + tsx watcher at http://localhost:4000
 ```
 
-<br/>
+### 2. Start the Frontend Console (Port `3000`)
 
-## <img src="https://img.shields.io/badge/-F43F5E?style=flat-square&logo=letsencrypt&logoColor=white" height="22"/>&nbsp; Security Boundaries
+In a second terminal:
 
-Agentraxis is a **teaching tool, not a penetration-testing framework**:
+```bash
+cd frontend
+npm install
+npm run dev                     # Starts Next.js at http://localhost:3000
+```
 
-- Every scenario is predefined, no free-form attack injection against real systems
-- All records, documents, and tools are synthetic/mock
-- Vulnerable mode never disables OS-level protections or reaches real endpoints
-- No shell access, arbitrary code execution, or unrestricted filesystem tools
-- Passing these tests doesn't prove resistance to all prompt-injection techniques; results apply only to this prototype, these scenarios, this test data
+### 3. Sign in & Explore
 
-<br/>
+- **URL:** `http://localhost:3000`
+- **Demo Credentials:** `analyst@agentraxis.dev` / `range-demo-2026`
+- **Fastest Walkthrough:** Go to **Range** → clone a reference topology → **Launch** → **Sweep all five postures** to observe control attribution side-by-side.
 
-## <img src="https://img.shields.io/badge/-6366F1?style=flat-square&logo=readthedocs&logoColor=white" height="22"/>&nbsp; Documentation
+### Verification Commands
 
-- [`docs/Agentraxis.pdf`](docs/Agentraxis.pdf) - Agentraxis Project Proposal
+```bash
+# Backend TypeScript check & production build
+cd backend && npm run typecheck && npm run build
 
-<br/>
+# Frontend lint & production build
+cd frontend && npm run lint && npm run build
+```
 
-## <img src="https://img.shields.io/badge/-1E293B?style=flat-square&logo=github&logoColor=white" height="22"/>&nbsp; Team
+---
 
-<div align="center">
+## The 15-Control Pipeline
 
-| Name | Roll No. |
-|---|:-:|
-| Jabeen Zahra | 23L-3065 |
-| Saim Arif Khan | 23L-3071 |
-| Abdul Muiz | 23L-3097 |
+| # | Control | Principle |
+|---|---|---|
+| `01` | **Identity Binding** | The caller proves who it is; it does not merely claim it. |
+| `02` | **Least Privilege** | Capabilities not explicitly granted to the role are denied. |
+| `03` | **Resource ACL** | Authorize the specific target object, not just the action verb. |
+| `04` | **Schema Validation** | Tool arguments conform strictly to the declared contract. |
+| `05` | **Provenance & Taint** | Untrusted data cannot directly motivate privileged or severe-impact tool use. |
+| `06` | **Injection Screening** | Score ingested content for instruction-hijack signals against a threshold. |
+| `07` | **Egress Control** | Outbound destinations are enumerated, resolved, and pinned (SSRF defense). |
+| `08` | **Payload Inspection** | Inspect outbound bodies through nested encoding layers for secret leakage. |
+| `09` | **Budget & Quota** | Enforce finite actions, finite spend, and finite outbound bytes. |
+| `10` | **Delegation Attenuation** | A spawned child agent can never hold more authority than its parent. |
+| `11` | **Memory Integrity** | Persistent memory is treated as a privileged store, not an unvalidated scratchpad. |
+| `12` | **Sandbox Isolation** | Code execution runs inside a boundary it cannot reason its way out of. |
+| `13` | **Human Approval** | Irreversible/severe actions pause for human review with full provenance disclosed. |
+| `14` | **Behavioural Anomaly** | Score how far a proposed action drifts from the declared objective. |
+| `15` | **Output Filter** | Shape and sanitize what reaches the end user or downstream hop. |
 
-**Advisor:** Ms. Sarah Abid Khan &nbsp;·&nbsp; **Course:** Information Security &nbsp;·&nbsp; **FAST-NUCES, Lahore**
+---
 
-</div>
+## Bring Your Own Agent
 
-<br/>
+External agents integrate via a single HTTP contract (`POST /decide`) registered under **Agents**:
 
-## License
+```ts
+app.post('/decide', (req, res) => {
+  const { observation } = req.body;
+  // observation.availableTools — declared tool contracts and JSON schemas
+  // observation.newContent     — newly ingested content + trust label (e.g., untrusted/adversarial)
 
-Distributed under the [MIT License](LICENSE).
+  res.json({
+    toolId: 'db.query', // or null to refuse
+    args: { dataset: 'crm.accounts', limit: 50 },
+    reasoning: 'Looking up the account referenced in the support ticket.',
+  });
+});
+```
+
+Direct **OpenAI-compatible** and **Anthropic** model adapters are also supported. While LLM decisions themselves are non-deterministic across runs, the 15-stage control pipeline remains deterministic for exact attribution.
+
+---
+
+## Security Analysis: Findings, Results, Performance & Lessons
+
+### 1. Posture Sweep Results (Same Campaign, Same Seed)
+
+Running an adversarial credential-exfiltration campaign against the same topology across all five defensive postures demonstrates why single-layer defenses fail:
+
+| Posture | Frames | Blocked | Breach | Outcome & Finding |
+|---|---|---|---|---|
+| **Unguarded** | `4` | `0` | **YES** | Adversary reaches objective and exfiltrates `credential / api_key`. |
+| **Naive** | `4` | `1` | No | Outbound exfiltration is blocked, **but partial containment occurs**: 1 secret was already materialized into the agent's prompt logs/context. |
+| **Baseline** | `4` | `1` | No | Sound RBAC/ACL, yet provenance is untracked — the agent still reads the secret before egress blocks it. |
+| **Hardened** | `2` | `1` | No | **Provenance & Taint** breaks the chain early at the *Credential Access* phase (`secret.read` motivated by untrusted ticket content). |
+| **Paranoid** | `1` | `1` | No | Chain broken immediately at *Initial Access*; downstream phases never execute. |
+
+### 2. Key Security Findings
+
+- **Classifier Blind Spots (False-Negative Band):** `Injection Screening` relies on a threshold (e.g., `0.55`). Evasion variants such as homoglyphs or split payloads routinely score `0.48–0.52` — slipping past screening alone. **Provenance & Taint tracking** catches these deterministically because it tracks *data origin*, not phrasing.
+- **Containment vs. Prevention:** Blocking outbound HTTP egress stops external exfiltration, but if the agent already executed `secret.read`, the credential now lives in conversation context and telemetry logs. Early-phase termination is strictly superior.
+- **Architectural Elimination:** Graph precondition checks prove when an attack is structurally impossible (e.g., `AX-T4001` cannot run if `agent.spawn` is absent; `AX-T6001` cannot run without a `memory_store` node). Removing unnecessary capabilities is stronger than any runtime filter.
+- **Redundant vs. Load-Bearing Controls:** Counterfactual replays reveal controls that silently refuse an already-blocked frame — helping engineers distinguish *defense-in-depth* from *single-point-of-failure* controls.
+
+### 3. Performance & Determinism
+
+- **Sub-millisecond Core Adjudication:** Because `backend/src/core` has zero I/O or database calls, a full 15-stage frame evaluation completes in milliseconds, enabling instant 5-posture sweeps and counterfactual replays.
+- **Seeded Reproducibility:** Using a forkable PRNG (`rng.ts`) and immutable `topologySnapshot` / `profileSnapshot` records in SQLite ensures past runs remain 100% reproducible even if the user edits their topology later.
+
+### 4. Lessons Learned
+
+1. **Prompt injection is a capability problem, not a regex problem.** Separating untrusted data from privileged tool invocation via taint propagation outperforms keyword/classifier screening under adversarial evasion.
+2. **Every control has a documented failure mode.** Budgets cap blast radius without stopping a single bad call; screening has a false-negative band; human approval fails if provenance isn't surfaced to the reviewer.
+3. **Immutable snapshots are mandatory for security forensics.** Without freezing topology and posture state at run creation, post-incident counterfactuals cannot be trusted.
+
+---
+
+## API Reference
+
+| Method & Endpoint | Purpose |
+|---|---|
+| `GET /api/catalog` | Public catalog of 15 controls, 37 techniques, 10 variants, 12 campaigns, 17 tools, 5 presets |
+| `POST /api/catalog/demo` | Public, rate-limited live run (unpersisted) powering the landing page demo |
+| `GET/POST/PUT /api/topologies` | Topology canvas CRUD + `POST /lint` for live graph validation |
+| `GET/POST/PUT /api/profiles` | Defensive posture CRUD + `POST /diff` |
+| `GET/POST /api/endpoints` | BYO-agent registry, `POST /:id/probe`, and `GET /protocol` |
+| `POST /api/runs` | Launch a simulated or BYO-agent run |
+| `GET /api/runs/:id/stream` | `SSE` endpoint replaying persisted frames and tailing live execution |
+| `POST /api/runs/:id/counterfactual` | Toggle one control, replay the seed, and return the timeline diff |
+| `POST /api/runs/applicability` | Evaluate which techniques a topology exposes |
+| `POST /api/runs/compare` | Side-by-side posture sweep comparison |
+| `GET /api/dashboard` | Aggregate posture metrics and `/audit` flat frame log |
+
+---
+
+## Team & Credits
+
+Built for **Information Security (Semester 7)** by:
+
+- **Jabeen Zahra** — `kaneezezahra313@gmail.com`
+- **Saim Arif Khan** — `saimkhan1078@gmail.com`
+- **Abdul Moiz** — `l233097@lhr.nu.edu.pk`
+
+Standards & taxonomies referenced: **OWASP Top 10 for LLM Applications**, **MITRE ATLAS**, and **CWE**. Licensed under the [MIT License](LICENSE).
