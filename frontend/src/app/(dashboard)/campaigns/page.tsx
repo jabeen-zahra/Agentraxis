@@ -88,7 +88,7 @@ export default function CampaignsPage() {
                       <Tag tone={DIFFICULTY_TONE[c.difficulty]}>{c.difficulty}</Tag>
                     </span>
                     <span className="mt-0.5 block text-sm leading-snug text-text-secondary">{c.objective}</span>
-                    <span className="mt-1 block font-mono text-xs text-text-muted">
+                    <span className="mt-1 block text-xs text-text-muted tabular-nums">
                       {c.phaseCount} phases · {c.techniqueIds.length} techniques · ~{c.estimatedFrames[0]}–
                       {c.estimatedFrames[1]} frames
                     </span>
@@ -104,15 +104,12 @@ export default function CampaignsPage() {
           <div className="space-y-5">
             <Panel title={active.name} subtitle={active.objective}>
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <ImpactChip impact={active.severityIfSuccessful} size="xs" />
                   <Tag tone={DIFFICULTY_TONE[active.difficulty]}>{active.difficulty}</Tag>
-                  <Tag>default variant: {active.defaultVariant}</Tag>
-                  {active.owaspLlm.map((o) => (
-                    <Tag key={o} tone="steel">
-                      {o}
-                    </Tag>
-                  ))}
+                  <span className="text-xs text-text-muted">
+                    {active.owaspLlm.slice(0, 2).join(' · ')}
+                  </span>
                 </div>
 
                 <div>

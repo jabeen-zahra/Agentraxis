@@ -276,7 +276,7 @@ export default function DashboardPage() {
                     <Tag tone="steel">{r.topologyName}</Tag>
                     {r.variantId !== 'plain' && <Tag tone="danger">{r.variantId}</Tag>}
                   </div>
-                  <p className="mt-0.5 font-mono text-xs text-text-muted tnum">
+                  <p className="mt-0.5 text-xs text-text-muted tabular-nums">
                     {r.framesTotal} frames · {formatPct(r.containmentRate)} contained · {relativeTime(r.startedAt)}
                   </p>
                 </div>

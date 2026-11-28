@@ -91,7 +91,7 @@ export default function RangePage() {
                     {t.description}
                   </p>
                   {t.updatedAt && (
-                    <p className="mt-1 font-mono text-xs text-text-muted">edited {relativeTime(t.updatedAt)}</p>
+                    <p className="mt-1 text-xs text-text-muted">edited {relativeTime(t.updatedAt)}</p>
                   )}
                 </Link>
                 <div className="flex shrink-0 items-center gap-1">
@@ -115,21 +115,20 @@ export default function RangePage() {
 
       <Panel
         title="Reference topologies"
-        subtitle="Shapes from real deployments, each with its usual weakness left in place."
+        subtitle="Pre-built agent architectures to clone and test."
         bodyClassName="p-0"
       >
         <ul className="divide-y divide-border-subtle">
           {templates.map((t) => (
             <li key={t.id} className="flex items-start gap-3 px-4 py-3">
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <span className="text-md font-semibold text-text-primary">{t.name}</span>
-                  <Tag>{t.nodeCount} nodes</Tag>
-                  <Tag>{t.linkCount} links</Tag>
+                  <span className="text-xs text-text-muted">
+                    {t.nodeCount} nodes · {t.linkCount} links
+                  </span>
                   {typeof t.findingCount === 'number' && t.findingCount > 0 && (
-                    <Tag tone="danger" title="Structural findings the linter raises on this graph as shipped">
-                      {t.findingCount} findings
-                    </Tag>
+                    <Tag tone="danger">{t.findingCount} findings</Tag>
                   )}
                 </div>
                 <p className="mt-0.5 text-sm leading-relaxed text-text-secondary">{t.description}</p>

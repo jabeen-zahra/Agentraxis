@@ -202,8 +202,8 @@ export function Chip({
     <span
       title={token.hint || undefined}
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-md border font-medium whitespace-nowrap',
-        size === 'xs' ? 'px-1.5 py-0.5 text-xs' : size === 'sm' ? 'px-2 py-0.5 text-sm' : 'px-2.5 py-1 text-xs',
+        'inline-flex items-center gap-1.5 rounded-full font-sans font-medium whitespace-nowrap',
+        size === 'xs' ? 'px-2 py-0.5 text-[11px]' : size === 'sm' ? 'px-2.5 py-0.5 text-xs' : 'px-2.5 py-1 text-xs',
         token.classes,
         className
       )}
@@ -243,17 +243,17 @@ export function Tag({
   title?: string;
 }) {
   const tones = {
-    neutral: 'border-border-default bg-base-850 text-text-secondary',
-    brand: 'border-accent-400/30 bg-accent-glow-subtle text-accent-300',
-    steel: 'border-steel-400/25 bg-steel-glow-subtle text-steel-300',
-    danger: 'border-danger/30 bg-danger-bg text-danger',
-    success: 'border-success/25 bg-success-bg text-success',
+    neutral: 'bg-base-800/80 text-text-secondary',
+    brand: 'bg-accent-glow-subtle text-accent-300',
+    steel: 'bg-steel-glow-subtle text-steel-300',
+    danger: 'bg-danger-bg text-danger',
+    success: 'bg-success-bg text-success',
   };
   return (
     <span
       title={title}
       className={cn(
-        'inline-flex items-center rounded border px-1.5 py-0.5 font-mono text-xs tracking-tight whitespace-nowrap',
+        'inline-flex items-center rounded-full px-2.5 py-0.5 font-sans text-xs font-medium whitespace-nowrap',
         tones[tone],
         className
       )}
