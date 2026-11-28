@@ -65,10 +65,9 @@
   --color-border-glow: var(--color-border-glow);
 
   /* ---- Type ---- */
-  /* The OS UI face. Nothing to download, nothing to recognise. */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-sans);
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* ---- Type scale ----------------------------------------------------
      Six steps, and only six. Arbitrary per-element sizes are what made the

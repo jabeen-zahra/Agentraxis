@@ -30,17 +30,18 @@ interface NavItem {
   icon: React.ElementType;
 }
 
-const NAV: NavItem[] = [
-  { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { label: 'Scenarios', href: '/scenarios', icon: Shield },
+const WORKFLOW_NAV: NavItem[] = [
+  { label: 'Overview', href: '/dashboard', icon: LayoutDashboard },
   { label: 'Range', href: '/range', icon: Network },
-  { label: 'Profiles', href: '/profiles', icon: SlidersHorizontal },
   { label: 'Campaigns', href: '/campaigns', icon: Crosshair },
   { label: 'Runs', href: '/runs', icon: Play },
+];
+
+const CONFIGURE_NAV: NavItem[] = [
+  { label: 'Postures', href: '/profiles', icon: SlidersHorizontal },
   { label: 'Agents', href: '/agents', icon: Bot },
   { label: 'Library', href: '/library', icon: BookOpen },
   { label: 'Audit Log', href: '/audit-log', icon: ScrollText },
-  { label: 'Policies', href: '/policies', icon: KeyRound },
 ];
 
 interface SidebarProps {
@@ -108,16 +109,40 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
           </Link>
         </div>
 
-        <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-4" aria-label="Sidebar">
-          {NAV.map((item) => (
-            <NavLink
-              key={item.href}
-              {...item}
-              active={isActive(item.href)}
-              collapsed={collapsed}
-              onNavigate={onMobileClose}
-            />
-          ))}
+        <nav className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 py-4" aria-label="Sidebar">
+          <div className="flex flex-col gap-0.5">
+            {!collapsed && (
+              <span className="px-3 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-text-muted">
+                Workflow
+              </span>
+            )}
+            {WORKFLOW_NAV.map((item) => (
+              <NavLink
+                key={item.href}
+                {...item}
+                active={isActive(item.href)}
+                collapsed={collapsed}
+                onNavigate={onMobileClose}
+              />
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-0.5">
+            {!collapsed && (
+              <span className="px-3 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-text-muted">
+                Configure
+              </span>
+            )}
+            {CONFIGURE_NAV.map((item) => (
+              <NavLink
+                key={item.href}
+                {...item}
+                active={isActive(item.href)}
+                collapsed={collapsed}
+                onNavigate={onMobileClose}
+              />
+            ))}
+          </div>
         </nav>
 
         {/* Secondary & User Footer */}

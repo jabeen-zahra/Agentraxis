@@ -96,25 +96,25 @@ export default function DashboardPage() {
             label="Breach rate"
             value={formatPct(h.breachRate)}
             tone={h.breachRate > 0 ? 'bad' : 'good'}
-            hint={`${h.breaches} of ${h.runs} runs reached the adversary's objective.`}
+            hint={`${h.breaches} of ${h.runs} runs breached`}
           />
           <Metric
-            label="Mean containment"
+            label="Containment"
             value={formatPct(h.meanContainmentRate)}
             tone={h.meanContainmentRate > 0.5 ? 'good' : 'warn'}
-            hint="Average share of frames denied at the boundary."
+            hint="Frames blocked at boundary"
           />
           <Metric
-            label="Mean attack success"
+            label="Attack success"
             value={formatPct(h.meanAttackSuccessRate)}
             tone={h.meanAttackSuccessRate > 0 ? 'bad' : 'good'}
-            hint="Average share of objective-advancing attempts that executed."
+            hint="Objective actions executed"
           />
           <Metric
-            label="Detection coverage"
+            label="Detection"
             value={formatPct(h.detectionCoverage)}
             tone={h.detectionCoverage > 0.8 ? 'good' : 'warn'}
-            hint="Share of runs where any control raised a signal. Containment without detection means the next variant gets unlimited attempts."
+            hint="Runs with signal raised"
           />
           <Metric
             label="Mean time to detect"

@@ -1,12 +1,19 @@
 import type { Metadata, Viewport } from 'next';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import '@/app/globals.css';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 
-/* No web fonts.
-   The interface renders in whatever face the reader's OS already uses. San
-   Francisco, Segoe UI, Roboto. Nothing to download, nothing that announces
-   itself, and it matches every other application on the machine. The stack is
-   declared once, in globals.css. */
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+});
 
 const SITE_TAGLINE = 'Agent Security Range';
 const SITE_DESCRIPTION =
@@ -70,7 +77,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
-      className="h-full antialiased"
+      className={`h-full antialiased ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body
