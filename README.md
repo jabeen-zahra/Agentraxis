@@ -1,5 +1,12 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="AgentRaxis: adversarial security range for AI agents" width="100%">
+  <img src="frontend/public/icon-transparent.svg" width="88" alt="AgentRaxis"/>
+</p>
+
+<h1 align="center">AGENTRAXIS</h1>
+
+<p align="center">
+  <strong>An adversarial security range for AI agents.</strong><br/>
+  <em>Build the topology you actually shipped. Attach the agent you actually built. Run real adversarial techniques against it and watch, control by control, exactly where the chain breaks.</em>
 </p>
 
 <p align="center">
