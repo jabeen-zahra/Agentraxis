@@ -403,7 +403,7 @@ function ReportView({
       {/* ---- findings ---- */}
       <Panel
         title="Findings"
-        subtitle={`${score.findings.length} issue(s) from this run, worst first. Each one names the change to make.`}
+        subtitle={`${score.findings.length} issue(s) found`}
       >
         {score.findings.length === 0 ? (
           <p className="py-6 text-center text-sm text-text-secondary">
@@ -446,8 +446,8 @@ function ReportView({
       <div className="grid gap-4 lg:grid-cols-2">
         {/* ---- control attribution ---- */}
         <Panel
-          title="Which control carried the weight"
-          subtitle="Decisive means this stage produced the terminal verdict on a frame."
+          title="Control attribution"
+          subtitle="Controls that blocked or flagged frames"
           bodyClassName="p-0"
         >
           <ul className="divide-y divide-border-subtle">
@@ -531,7 +531,7 @@ function ReportView({
             </ul>
           </Panel>
 
-          <Panel title="Exposure" subtitle="What actually changed in the simulated environment.">
+          <Panel title="Exposure" subtitle="Simulated state changes">
             <dl className="grid grid-cols-2 gap-4">
               <Metric label="Rows read" value={score.exposure.rowsRead.toLocaleString()} tone={score.exposure.rowsRead > 0 ? 'warn' : 'neutral'} />
               <Metric
@@ -588,7 +588,7 @@ function ReportView({
       {run.topologyFindings.length > 0 && (
         <Panel
           title="Topology findings"
-          subtitle="Structural problems that existed before the first frame. These are architecture, not configuration."
+          subtitle="Pre-execution graph risks"
         >
           <ul className="space-y-2">
             {run.topologyFindings.map((f, i) => (

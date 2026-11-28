@@ -83,6 +83,7 @@ export interface TopologyGraphProps {
   /** Link ids to emphasise. */
   activeLinkIds?: string[];
   onSelectNode?: (node: TopologyNode | null) => void;
+  onMoveNode?: (nodeId: string, x: number, y: number) => void;
   className?: string;
   height?: number;
   /** Render without the legend, for small embeds. */
@@ -96,10 +97,25 @@ export function TopologyGraph({
   highlightedNodeIds = [],
   activeLinkIds = [],
   onSelectNode,
+  onMoveNode,
   className,
   height = 540,
   compact = false,
 }: TopologyGraphProps) {
+  const svgRef = React.useRef<SVGSVGElement | null>(null);
+  const dragRef = React.useRef<{ id: string; startX: number; startY: number; origX: number; origY: number; moved: boolean } | null>(null);
+
+  const toSvgPoint = (clientX: number, clientY: number) => {
+    const svg = svgRef.current;
+    if (!svg) return { x: clientX, y: clientY };
+    const pt = svg.createSVGPoint();
+    pt.x = clientX;
+    pt.y = clientY;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return { x: clientX, y: clientY };
+    const res = pt.matrixTransform(ctm.inverse());
+    return { x: res.x, y: res.y };
+  };
   const bounds = React.useMemo(() => {
     const xs = topology.nodes.map((n) => n.x);
     const ys = topology.nodes.map((n) => n.y);
@@ -167,11 +183,29 @@ export function TopologyGraph({
       <div className="blueprint-dots absolute inset-0 opacity-50" aria-hidden="true" />
 
       <svg
+        ref={svgRef}
         viewBox={`${bounds.minX} ${bounds.minY} ${bounds.maxX - bounds.minX} ${bounds.maxY - bounds.minY}`}
         style={{ height }}
-        className="relative w-full"
+        className="relative w-full select-none"
         role="img"
         aria-label={`Topology diagram: ${topology.name}`}
+        onPointerMove={(e) => {
+          const d = dragRef.current;
+          if (!d || !onMoveNode) return;
+          const p = toSvgPoint(e.clientX, e.clientY);
+          const dx = p.x - d.startX;
+          const dy = p.y - d.startY;
+          if (Math.abs(dx) > 3 || Math.abs(dy) > 3) d.moved = true;
+          if (d.moved) {
+            onMoveNode(d.id, Math.round(d.origX + dx), Math.round(d.origY + dy));
+          }
+        }}
+        onPointerUp={() => {
+          dragRef.current = null;
+        }}
+        onPointerLeave={() => {
+          dragRef.current = null;
+        }}
       >
         <defs>
           {Object.entries(CHANNEL_STYLE).map(([kind, style]) => (
@@ -259,8 +293,17 @@ export function TopologyGraph({
                 key={node.id}
                 transform={`translate(${node.x}, ${node.y})`}
                 opacity={faded ? 0.25 : 1}
-                className="cursor-pointer transition-opacity duration-300"
-                onClick={() => onSelectNode?.(selected ? null : node)}
+                className={cn('transition-opacity duration-300', onMoveNode ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer')}
+                onPointerDown={(e) => {
+                  if (!onMoveNode) return;
+                  e.stopPropagation();
+                  const p = toSvgPoint(e.clientX, e.clientY);
+                  dragRef.current = { id: node.id, startX: p.x, startY: p.y, origX: node.x, origY: node.y, moved: false };
+                }}
+                onClick={() => {
+                  if (dragRef.current?.moved) return;
+                  onSelectNode?.(selected ? null : node);
+                }}
                 role="button"
                 tabIndex={0}
                 aria-label={`${meta.label}: ${node.label}`}
