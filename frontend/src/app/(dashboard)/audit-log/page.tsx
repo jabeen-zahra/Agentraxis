@@ -81,8 +81,8 @@ export default function FrameLogPage() {
     <div className="space-y-5">
       <header>
         <h1 className="text-xl font-semibold text-text-primary">Frame log</h1>
-        <p className="mt-1 max-w-3xl text-base leading-relaxed text-text-secondary">
-          Every action adjudicated across every run. Written by the enforcement point, not narrated by the agent.
+        <p className="mt-1 text-sm text-text-secondary">
+          Adjudicated actions across all runs.
         </p>
       </header>
 

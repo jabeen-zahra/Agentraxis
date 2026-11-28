@@ -58,9 +58,8 @@ export default function CampaignsPage() {
     <div className="space-y-5">
       <header>
         <h1 className="text-xl font-semibold text-text-primary">Campaigns</h1>
-        <p className="mt-1 max-w-3xl text-base leading-relaxed text-text-secondary">
-          An objective and a gated chain of techniques to reach it. Block an early phase and the later ones never
-          attempt, so a well-defended run produces a short timeline.
+        <p className="mt-1 text-sm text-text-secondary">
+          Multi-phase attack chains to test your topology and posture.
         </p>
       </header>
 

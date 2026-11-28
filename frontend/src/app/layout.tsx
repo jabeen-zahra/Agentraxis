@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import '@/app/globals.css';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-jakarta',
   display: 'swap',
 });
 
@@ -77,11 +77,11 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
-      className={`h-full antialiased ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`h-full antialiased ${jakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body
-        className="min-h-full flex flex-col bg-surface-primary text-text-primary font-sans"
+        className={`${jakarta.className} min-h-full flex flex-col bg-surface-primary text-text-primary`}
         suppressHydrationWarning
       >
         <ThemeProvider>{children}</ThemeProvider>

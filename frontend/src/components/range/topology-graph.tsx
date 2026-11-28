@@ -84,6 +84,7 @@ export interface TopologyGraphProps {
   activeLinkIds?: string[];
   onSelectNode?: (node: TopologyNode | null) => void;
   onMoveNode?: (nodeId: string, x: number, y: number) => void;
+  linkingFromId?: string | null;
   className?: string;
   height?: number;
   /** Render without the legend, for small embeds. */
@@ -98,6 +99,7 @@ export function TopologyGraph({
   activeLinkIds = [],
   onSelectNode,
   onMoveNode,
+  linkingFromId = null,
   className,
   height = 540,
   compact = false,
@@ -314,7 +316,7 @@ export function TopologyGraph({
                   }
                 }}
               >
-                {(selected || isHighlighted) && (
+                {(selected || isHighlighted || linkingFromId === node.id) && (
                   <rect
                     x={-4}
                     y={-4}
@@ -322,9 +324,10 @@ export function TopologyGraph({
                     height={NODE_H + 8}
                     rx={10}
                     fill="none"
-                    stroke={tone.ring}
+                    stroke={linkingFromId === node.id ? 'var(--color-accent-400)' : tone.ring}
                     strokeWidth="2"
-                    opacity={selected ? 0.9 : 0.45}
+                    strokeDasharray={linkingFromId === node.id ? '5 3' : undefined}
+                    opacity={selected || linkingFromId === node.id ? 0.95 : 0.45}
                   />
                 )}
 

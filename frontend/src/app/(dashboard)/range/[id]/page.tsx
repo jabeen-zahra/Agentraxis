@@ -73,6 +73,9 @@ export default function TopologyDetailPage() {
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
 
   const [editing, setEditing] = React.useState(false);
+  const [linkMode, setLinkMode] = React.useState(false);
+  const [linkSourceId, setLinkSourceId] = React.useState<string | null>(null);
+  const [expanded, setExpanded] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
   const [saved, setSaved] = React.useState(false);
   const [cloning, setCloning] = React.useState(false);
@@ -283,35 +286,77 @@ export default function TopologyDetailPage() {
 
       {editing && (
         <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border-default bg-surface-card px-3 py-2.5">
-          <span className="text-xs font-medium text-text-muted mr-1">Add node:</span>
+          <span className="text-xs font-medium text-text-muted mr-1">Add:</span>
           {ADDABLE_NODES.map((n) => (
             <Button key={n.kind} size="sm" variant="secondary" onClick={() => handleAddNode(n.kind, n.label)}>
               <Plus className="h-3 w-3" />
               {n.label}
             </Button>
           ))}
-          <span className="ml-auto text-xs text-text-muted">Drag nodes to reposition</span>
+          <div className="h-4 w-px bg-border-default mx-1" />
+          <Button
+            size="sm"
+            variant={linkMode ? 'primary' : 'secondary'}
+            onClick={() => {
+              setLinkMode((v) => !v);
+              setLinkSourceId(null);
+            }}
+          >
+            <Link2 className="h-3.5 w-3.5" />
+            {linkMode ? (linkSourceId ? 'Click target node…' : 'Click source node…') : 'Link nodes'}
+          </Button>
+          <span className="ml-auto text-xs text-text-muted">
+            {linkMode ? 'Click 2 nodes on the graph to connect them' : 'Drag nodes to move'}
+          </span>
         </div>
       )}
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div className="space-y-5">
-          <Panel
-            title="Graph"
-            subtitle={editing ? 'Drag nodes or click to edit links' : 'Click a node to inspect · dashed red = unmediated'}
-            bodyClassName="p-0"
-          >
-            <TopologyGraph
-              topology={draft}
-              findings={findings}
-              selectedNodeId={selectedId}
-              onSelectNode={(n) => setSelectedId(n?.id ?? null)}
-              onMoveNode={editing ? handleMoveNode : undefined}
-              height={520}
-            />
-          </Panel>
+      {/* Full-width big topology canvas */}
+      <Panel
+        title="Topology Canvas"
+        subtitle={linkMode ? 'Click source node, then target node' : editing ? 'Drag nodes · click a node to edit' : 'Click a node to inspect'}
+        action={
+          <Button size="sm" variant="ghost" onClick={() => setExpanded((v) => !v)}>
+            {expanded ? 'Compact height' : 'Expand canvas'}
+          </Button>
+        }
+        bodyClassName="p-0"
+      >
+        <TopologyGraph
+          topology={draft}
+          findings={findings}
+          selectedNodeId={selectedId}
+          linkingFromId={linkSourceId}
+          onSelectNode={(n) => {
+            if (linkMode && editing && n) {
+              if (!linkSourceId) {
+                setLinkSourceId(n.id);
+              } else if (linkSourceId !== n.id) {
+                const nextLink = {
+                  id: `link-${Date.now().toString(36).slice(-4)}`,
+                  from: linkSourceId,
+                  to: n.id,
+                  channel: linkChannel,
+                  mediated: linkMediated,
+                };
+                const nextGraph = { ...draft, links: [...draft.links, nextLink] };
+                setDraft(nextGraph);
+                setLinkSourceId(null);
+                setLinkMode(false);
+                void runLint(nextGraph);
+              }
+              return;
+            }
+            setSelectedId(n?.id ?? null);
+          }}
+          onMoveNode={editing && !linkMode ? handleMoveNode : undefined}
+          height={expanded ? 760 : 600}
+        />
+      </Panel>
 
-          <Panel title="Structural findings" subtitle="Graph-level risks detected before execution">
+      <div className="grid gap-5 lg:grid-cols-2">
+        <div className="space-y-5">
+          <Panel title="Structural findings" subtitle="Pre-execution graph risks">
             {findings.length === 0 ? (
               <p className="py-3 text-center text-sm text-text-secondary">No structural findings.</p>
             ) : (

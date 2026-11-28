@@ -80,9 +80,8 @@ export default function AgentsPage() {
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold text-text-primary">Agents</h1>
-          <p className="mt-1 max-w-3xl text-base leading-relaxed text-text-secondary">
-            The campaign supplies the adversarial pressure; your agent decides what to do with it. Everything else is
-            identical, so the runs compare directly.
+          <p className="mt-1 text-sm text-text-secondary">
+            Connect an HTTP endpoint or LLM adapter to test against your topologies.
           </p>
         </div>
         <Button size="sm" onClick={() => setShowForm((s) => !s)}>
