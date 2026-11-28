@@ -21,8 +21,13 @@
 Every environment, credential, and record inside the range is synthetic — nothing touches a real network, filesystem, or database, while consequences compose into an exact, reproducible measurement.
 
 <p align="center">
-  <img src="docs/assets/preview.svg" alt="AgentRaxis posture sweep comparison across Unguarded, Baseline, and Hardened postures with Frame #2 adjudication trace" width="100%">
-  <br><sub>Real 15-stage pipeline output across postures on a seeded campaign (<code>SEED 0x7A91</code>).</sub>
+  <img src="docs/assets/preview-runs.png" alt="AgentRaxis Run Telemetry showing Document to Credential Exfiltration findings and control attribution" width="100%">
+  <br><sub>Real engine output: <code>Document to Credential Exfiltration</code> run report on the Baseline posture, surfacing secret materialisation in context and disarmed Provenance &amp; Taint attribution.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/assets/preview-range.png" alt="AgentRaxis Cyber Range topology canvas showing nodes, enforcement point, and adversary bypass edges" width="100%">
+  <br><sub>Interactive Cyber Range topology canvas with live graph linting and adversary target resolution.</sub>
 </p>
 
 ---
