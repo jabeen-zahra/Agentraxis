@@ -33,13 +33,13 @@ interface NavItem {
 const WORKFLOW_NAV: NavItem[] = [
   { label: 'Overview', href: '/dashboard', icon: LayoutDashboard },
   { label: 'Range', href: '/range', icon: Network },
-  { label: 'Campaigns', href: '/campaigns', icon: Crosshair },
   { label: 'Runs', href: '/runs', icon: Play },
+  { label: 'Postures', href: '/profiles', icon: SlidersHorizontal },
+  { label: 'Agents', href: '/agents', icon: Bot },
 ];
 
 const CONFIGURE_NAV: NavItem[] = [
-  { label: 'Postures', href: '/profiles', icon: SlidersHorizontal },
-  { label: 'Agents', href: '/agents', icon: Bot },
+  { label: 'Campaigns', href: '/campaigns', icon: Crosshair },
   { label: 'Library', href: '/library', icon: BookOpen },
   { label: 'Audit Log', href: '/audit-log', icon: ScrollText },
 ];
@@ -130,7 +130,7 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
           <div className="flex flex-col gap-0.5">
             {!collapsed && (
               <span className="px-3 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-text-muted">
-                Configure
+                Reference
               </span>
             )}
             {CONFIGURE_NAV.map((item) => (
