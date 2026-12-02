@@ -11,8 +11,10 @@ import { cn } from '@/lib/utils';
 
 const NAV_LINKS = [
   { href: '#demo', label: 'Live run' },
-  { href: '#architecture', label: 'How it works' },
+  { href: '#architecture', label: 'Architecture' },
+  { href: '#how-it-works', label: 'How it works' },
   { href: '#threat-matrix', label: 'Threats' },
+  { href: '#comparison', label: 'Comparison' },
 ];
 
 function Header() {
@@ -32,7 +34,7 @@ function Header() {
         className={cn(
           'mx-auto flex max-w-[1180px] items-center justify-between rounded-full px-4 sm:px-5 transition-all duration-300',
           scrolled
-            ? 'border border-border-default/80 bg-surface-primary/80 py-2 shadow-lg backdrop-'
+            ? 'border border-border-default/80 bg-surface-primary/80 py-2 shadow-lg backdrop-blur-md'
             : 'border border-transparent bg-transparent py-2'
         )}
       >
