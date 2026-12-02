@@ -30,18 +30,12 @@ interface NavItem {
   icon: React.ElementType;
 }
 
-const WORKFLOW_NAV: NavItem[] = [
+const NAV_ITEMS: NavItem[] = [
   { label: 'Overview', href: '/dashboard', icon: LayoutDashboard },
-  { label: 'Range', href: '/range', icon: Network },
-  { label: 'Runs', href: '/runs', icon: Play },
-  { label: 'Postures', href: '/profiles', icon: SlidersHorizontal },
+  { label: 'Topologies', href: '/range', icon: Network },
+  { label: 'Test Runs', href: '/runs', icon: Play },
+  { label: 'Policies', href: '/profiles', icon: SlidersHorizontal },
   { label: 'Agents', href: '/agents', icon: Bot },
-];
-
-const CONFIGURE_NAV: NavItem[] = [
-  { label: 'Campaigns', href: '/campaigns', icon: Crosshair },
-  { label: 'Library', href: '/library', icon: BookOpen },
-  { label: 'Audit Log', href: '/audit-log', icon: ScrollText },
 ];
 
 interface SidebarProps {
@@ -109,40 +103,16 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
           </Link>
         </div>
 
-        <nav className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 py-4" aria-label="Sidebar">
-          <div className="flex flex-col gap-0.5">
-            {!collapsed && (
-              <span className="px-3 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-text-muted">
-                Workflow
-              </span>
-            )}
-            {WORKFLOW_NAV.map((item) => (
-              <NavLink
-                key={item.href}
-                {...item}
-                active={isActive(item.href)}
-                collapsed={collapsed}
-                onNavigate={onMobileClose}
-              />
-            ))}
-          </div>
-
-          <div className="flex flex-col gap-0.5">
-            {!collapsed && (
-              <span className="px-3 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-text-muted">
-                Reference
-              </span>
-            )}
-            {CONFIGURE_NAV.map((item) => (
-              <NavLink
-                key={item.href}
-                {...item}
-                active={isActive(item.href)}
-                collapsed={collapsed}
-                onNavigate={onMobileClose}
-              />
-            ))}
-          </div>
+        <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-4" aria-label="Sidebar">
+          {NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.href}
+              {...item}
+              active={isActive(item.href)}
+              collapsed={collapsed}
+              onNavigate={onMobileClose}
+            />
+          ))}
         </nav>
 
         {/* Secondary & User Footer */}

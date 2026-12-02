@@ -209,7 +209,7 @@ export default function RunsPage() {
                     {!r.deterministic && <Tag tone="danger">external agent</Tag>}
                   </div>
 
-                  <div className="mt-1 flex flex-wrap gap-x-3 text-xs text-text-muted tabular-nums">
+                  <div className="mt-1 flex flex-wrap gap-x-3 font-mono text-xs text-text-muted tnum">
                     <span>{r.framesTotal} frames</span>
                     <span>{formatPct(r.containmentRate)} contained</span>
                     {r.timeToDetectionMs !== null && <span>TTD {formatMs(r.timeToDetectionMs)}</span>}

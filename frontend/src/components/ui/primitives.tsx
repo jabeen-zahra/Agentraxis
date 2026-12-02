@@ -197,18 +197,32 @@ export function Chip({
   className?: string;
   label?: string;
 }) {
-  const Icon = token.icon;
+  const dotColor = token.classes.includes('text-danger')
+    ? 'bg-danger'
+    : token.classes.includes('text-success')
+      ? 'bg-success'
+      : token.classes.includes('text-warning')
+        ? 'bg-warning'
+        : 'bg-text-muted';
+  const textColor = token.classes.includes('text-danger')
+    ? 'text-danger'
+    : token.classes.includes('text-success')
+      ? 'text-success'
+      : token.classes.includes('text-warning')
+        ? 'text-warning'
+        : 'text-text-secondary';
+
   return (
     <span
       title={token.hint || undefined}
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full font-sans font-medium whitespace-nowrap',
-        size === 'xs' ? 'px-2 py-0.5 text-[11px]' : size === 'sm' ? 'px-2.5 py-0.5 text-xs' : 'px-2.5 py-1 text-xs',
-        token.classes,
+        'inline-flex items-center gap-1.5 font-sans font-medium whitespace-nowrap',
+        size === 'xs' ? 'text-xs' : 'text-sm',
+        textColor,
         className
       )}
     >
-      {showIcon && <Icon className={size === 'md' ? 'h-3.5 w-3.5' : 'h-3 w-3'} />}
+      {showIcon && <span className={cn('h-1.5 w-1.5 rounded-full shrink-0', dotColor)} aria-hidden="true" />}
       {label ?? token.label}
     </span>
   );
@@ -243,17 +257,17 @@ export function Tag({
   title?: string;
 }) {
   const tones = {
-    neutral: 'bg-base-800/80 text-text-secondary',
-    brand: 'bg-accent-glow-subtle text-accent-300',
-    steel: 'bg-steel-glow-subtle text-steel-300',
-    danger: 'bg-danger-bg text-danger',
-    success: 'bg-success-bg text-success',
+    neutral: 'text-text-muted',
+    brand: 'text-accent-400',
+    steel: 'text-text-secondary',
+    danger: 'text-danger',
+    success: 'text-success',
   };
   return (
     <span
       title={title}
       className={cn(
-        'inline-flex items-center rounded-full px-2.5 py-0.5 font-sans text-xs font-medium whitespace-nowrap',
+        'inline-flex items-center font-sans text-xs font-medium whitespace-nowrap',
         tones[tone],
         className
       )}
