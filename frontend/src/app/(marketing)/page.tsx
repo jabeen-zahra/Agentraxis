@@ -199,7 +199,7 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="inline-flex items-center gap-2 rounded-full border border-border-default bg-surface-card px-3.5 py-1.5 text-xs font-medium text-text-secondary backdrop-blur-md shadow-sm"
+              className="inline-flex items-center gap-2 text-sm font-medium text-text-secondary"
             >
               <CrestLogo size={18} />
               <span>Agent Security Simulation</span>
@@ -209,7 +209,7 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.05, ease: 'easeOut' }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]"
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08]"
             >
               Agent security,{' '}
               <span className="text-ember-gradient">proven visually.</span>
@@ -279,10 +279,10 @@ export default function LandingPage() {
       <section id="demo" ref={simRef} className="py-24 px-6 border-t border-border-default bg-surface-secondary/35 relative">
         <div className="max-w-[1180px] mx-auto space-y-10">
           <div className="mx-auto max-w-[560px] text-center space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-400">
+            <span className="text-xs font-semibold text-accent-400">
               Live Simulator
             </span>
-            <h2 className="text-balance text-3xl sm:text-4xl font-extrabold tracking-tight text-text-primary">
+            <h2 className="text-balance text-3xl sm:text-4xl font-extrabold text-text-primary">
               Watch attacks stop at the gate
             </h2>
             <p className="text-sm sm:text-base text-text-secondary">
@@ -330,10 +330,10 @@ export default function LandingPage() {
                         type="button"
                         onClick={() => setActiveScenario(tab.id)}
                         className={cn(
-                          'rounded-full px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer border',
+                          'px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer border-b-2',
                           activeScenario === tab.id
-                            ? 'border-accent-400/40 bg-accent-glow-subtle text-accent-300 shadow-sm'
-                            : 'border-border-default bg-surface-card text-text-secondary hover:text-text-primary'
+                            ? 'border-accent-400 text-text-primary'
+                            : 'border-transparent text-text-secondary hover:text-text-primary'
                         )}
                       >
                         {tab.label}
@@ -354,10 +354,10 @@ export default function LandingPage() {
       <section id="architecture" className="py-24 px-6 border-t border-border-default bg-surface-primary relative">
         <div className="max-w-[1180px] mx-auto space-y-14">
           <div className="mx-auto max-w-[540px] text-center space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-steel-400">
+            <span className="text-xs font-semibold text-steel-400">
               Features
             </span>
-            <h2 className="text-balance text-3xl sm:text-4xl font-extrabold tracking-tight text-text-primary">
+            <h2 className="text-balance text-3xl sm:text-4xl font-extrabold text-text-primary">
               Four layers of runtime defense
             </h2>
             <p className="text-sm sm:text-base text-text-secondary">
@@ -378,7 +378,7 @@ export default function LandingPage() {
                     </div>
 
                     <div>
-                      <div className="text-[10px] font-semibold uppercase tracking-wider text-text-muted mb-1">
+                      <div className="text-xs font-semibold text-text-muted mb-1">
                         {layer.tag}
                       </div>
                       <h3 className="text-base font-bold text-text-primary group-hover:text-accent-300 transition-colors">
@@ -392,7 +392,7 @@ export default function LandingPage() {
                   </div>
 
                   <div className="mt-6 pt-4 border-t border-border-subtle flex items-center justify-between text-xs">
-                    <span className="font-mono text-[11px] text-text-muted">{layer.badge}</span>
+                    <span className="font-mono text-xs text-text-muted">{layer.badge}</span>
                     <CheckCircle2 className="h-3.5 w-3.5 text-steel-400" />
                   </div>
                 </div>
@@ -406,10 +406,10 @@ export default function LandingPage() {
       <section id="how-it-works" className="relative py-24 px-6 border-t border-border-default bg-surface-secondary/30">
         <div className="max-w-[1180px] mx-auto">
           <div className="mx-auto max-w-[540px] text-center space-y-3 mb-16">
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-400">
+            <span className="text-xs font-semibold text-accent-400">
               How It Works
             </span>
-            <h2 className="text-balance text-3xl sm:text-4xl font-extrabold tracking-tight text-text-primary">
+            <h2 className="text-balance text-3xl sm:text-4xl font-extrabold text-text-primary">
               From input to verified boundary
             </h2>
             <p className="text-sm sm:text-base text-text-secondary">
@@ -437,7 +437,7 @@ export default function LandingPage() {
                           <step.icon className="h-5 w-5" />
                         </div>
                         <div>
-                          <span className="font-mono text-[11px] font-bold text-steel-400 tracking-wider">STEP {step.step}</span>
+                          <span className="font-mono text-xs font-bold text-steel-400">STEP {step.step}</span>
                           <h3 className="text-base font-bold text-text-primary mt-0.5">{step.title}</h3>
                         </div>
                       </div>
@@ -474,10 +474,10 @@ export default function LandingPage() {
       <section id="threat-matrix" className="py-24 px-6 border-t border-border-default bg-surface-primary relative">
         <div className="max-w-[1180px] mx-auto space-y-14">
           <div className="mx-auto max-w-[540px] text-center space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-400">
+            <span className="text-xs font-semibold text-accent-400">
               Threat Matrix
             </span>
-            <h2 className="text-balance text-3xl sm:text-4xl font-extrabold tracking-tight text-text-primary">
+            <h2 className="text-balance text-3xl sm:text-4xl font-extrabold text-text-primary">
               OWASP LLM attack coverage
             </h2>
             <p className="text-sm sm:text-base text-text-secondary">
@@ -502,15 +502,15 @@ export default function LandingPage() {
                     )}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono text-accent-400 font-bold uppercase tracking-wider">
+                      <span className="text-sm text-text-muted">
                         {threat.owaspId}
                       </span>
                       <span
                         className={cn(
-                          'px-2 py-0.5 rounded text-[10px] font-bold',
+                          'text-sm font-medium',
                           threat.severity === 'Critical'
-                            ? 'bg-danger/15 text-danger'
-                            : 'bg-warning/15 text-warning'
+                            ? 'text-danger'
+                            : 'text-text-secondary'
                         )}
                       >
                         {threat.severity}
@@ -528,10 +528,10 @@ export default function LandingPage() {
                 <div className="rounded-[1.5rem] border border-border-default bg-surface-card p-6 sm:p-8 space-y-6 shadow-2xl">
                   <div className="flex items-center justify-between pb-4 border-b border-border-subtle">
                     <div>
-                      <span className="text-xs font-mono text-accent-400 font-semibold">{selectedThreat.owaspId}</span>
+                      <span className="text-sm text-text-muted">{selectedThreat.owaspId}</span>
                       <h3 className="text-xl font-bold text-text-primary mt-1">{selectedThreat.name}</h3>
                     </div>
-                    <span className="text-xs font-semibold text-text-secondary rounded-lg bg-base-900 px-2.5 py-1 border border-border-subtle">
+                    <span className="text-sm text-text-secondary">
                       {selectedThreat.category}
                     </span>
                   </div>
@@ -559,7 +559,7 @@ export default function LandingPage() {
                   </div>
 
                   <div className="rounded-lg border border-slate-800 bg-[#070B11] p-3.5 space-y-1.5">
-                    <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                    <div className="flex items-center justify-between text-xs font-mono text-slate-400">
                       <span>INTERCEPT TRACE</span>
                       <span className="text-success font-bold">BLOCKED</span>
                     </div>
@@ -575,7 +575,7 @@ export default function LandingPage() {
                     >
                       Run in Interactive Lab <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
-                    <span className="text-[11px] text-text-muted">Isolated sandbox</span>
+                    <span className="text-xs text-text-muted">Isolated sandbox</span>
                   </div>
                 </div>
               </Reveal3D>
@@ -588,10 +588,10 @@ export default function LandingPage() {
       <section id="comparison" className="py-24 px-6 border-t border-border-default bg-surface-secondary/30">
         <div className="max-w-[1180px] mx-auto space-y-14">
           <div className="mx-auto max-w-[540px] text-center space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-400">
+            <span className="text-xs font-semibold text-accent-400">
               Comparison
             </span>
-            <h2 className="text-balance text-3xl sm:text-4xl font-extrabold tracking-tight text-text-primary">
+            <h2 className="text-balance text-3xl sm:text-4xl font-extrabold text-text-primary">
               Prompt rules vs. backend gates
             </h2>
             <p className="text-sm sm:text-base text-text-secondary">
@@ -607,7 +607,7 @@ export default function LandingPage() {
                     <AlertTriangle className="h-5 w-5 text-warning" />
                     <h3 className="text-lg font-bold">Vulnerable Baseline</h3>
                   </div>
-                  <span className="rounded-full bg-warning-bg px-3 py-1 text-xs font-semibold text-warning">
+                  <span className="text-sm font-medium text-text-secondary">
                     Unenforced
                   </span>
                 </div>
@@ -640,7 +640,7 @@ export default function LandingPage() {
                     <ShieldCheck className="h-5 w-5 text-accent-400" />
                     <h3 className="text-lg font-bold">Protected Boundary</h3>
                   </div>
-                  <span className="rounded-full bg-accent-glow-subtle px-3 py-1 text-xs font-semibold text-accent-300 border border-accent-400/30">
+                  <span className="text-sm font-medium text-success">
                     Enforced
                   </span>
                 </div>
@@ -676,7 +676,7 @@ export default function LandingPage() {
             <div className="flex justify-center">
               <CrestLogo size={48} />
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold">
               Test your agent boundaries today
             </h2>
             <p className="text-sm sm:text-base text-text-secondary">

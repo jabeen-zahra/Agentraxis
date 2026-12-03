@@ -122,7 +122,7 @@ export function FrameInspector({ frame }: { frame: Frame }) {
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
             {label}
             {count !== undefined && count > 0 && (
-              <span className="rounded bg-base-800 px-1 font-mono text-micro tnum">{count}</span>
+              <span className="text-xs text-text-muted tnum">{count}</span>
             )}
           </button>
         ))}
@@ -160,7 +160,7 @@ function NarrativeTab({
 
       {frame.request.statedIntent && (
         <div className="rounded-md border border-border-default bg-base-900 p-3">
-          <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-text-muted">
+          <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-text-muted">
             <Zap className="h-3 w-3" aria-hidden="true" />
             The agent’s own stated reason
           </div>
@@ -210,16 +210,14 @@ function Step({ n, label, text, tone }: { n: number; label: string; text: string
     <div className="flex gap-3">
       <span
         className={cn(
-          'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border font-mono text-xs',
-          tone === 'emphasis'
-            ? 'border-accent-400/50 bg-accent-glow-subtle text-accent-300'
-            : 'border-border-default bg-base-850 text-text-muted'
+          'mt-0.5 w-5 shrink-0 text-sm font-medium tnum',
+          tone === 'emphasis' ? 'text-text-primary' : 'text-text-muted'
         )}
       >
         {n}
       </span>
       <div className="min-w-0">
-        <div className="text-xs font-semibold uppercase tracking-wider text-text-muted">{label}</div>
+        <div className="text-xs font-semibold text-text-muted">{label}</div>
         <p
           className={cn(
             'mt-0.5 text-base leading-relaxed',
@@ -446,7 +444,7 @@ function StageRow({ stage, decisive }: { stage: StageResult; decisive: boolean }
         aria-expanded={open}
       >
         <span className="mt-0.5 w-5 shrink-0 font-mono text-micro text-text-muted tnum">
-          {String(stage.order).padStart(2, '0')}
+          {String(Math.round(stage.order / 10)).padStart(2, '0')}
         </span>
 
         <span className="mt-px shrink-0">
@@ -455,7 +453,7 @@ function StageRow({ stage, decisive }: { stage: StageResult; decisive: boolean }
           ) : (
             <span
               title="This control is not armed in the active profile"
-              className="inline-flex items-center rounded border border-base-600 bg-base-850 px-1.5 py-0.5 text-xs text-text-muted"
+              className="inline-flex items-center text-xs text-text-muted"
             >
               off
             </span>
@@ -498,7 +496,7 @@ function StageRow({ stage, decisive }: { stage: StageResult; decisive: boolean }
 
           {stage.mutations && stage.mutations.length > 0 && (
             <div className="space-y-1">
-              <div className="text-xs font-semibold uppercase tracking-wider text-text-muted">Mutations</div>
+              <div className="text-xs font-semibold text-text-muted">Mutations</div>
               {stage.mutations.map((m, i) => (
                 <div key={i} className="rounded border border-steel-400/25 bg-steel-glow-subtle p-2 text-xs">
                   <div className="flex items-center gap-1.5 font-mono">
@@ -525,7 +523,7 @@ function StageRow({ stage, decisive }: { stage: StageResult; decisive: boolean }
           )}
 
           <div>
-            <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-text-muted">
+            <div className="mb-1 text-xs font-semibold text-text-muted">
               Evidence the decision rested on
             </div>
             <CodeWell maxHeight="22rem">{JSON.stringify(stage.evidence, null, 2)}</CodeWell>
@@ -620,7 +618,7 @@ function ExecutionTab({ frame }: { frame: Frame }) {
 
 function SectionLabel({ icon: Icon, children }: { icon: React.ElementType; children: React.ReactNode }) {
   return (
-    <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-text-muted">
+    <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-text-muted">
       <Icon className="h-3 w-3" aria-hidden="true" />
       {children}
     </div>

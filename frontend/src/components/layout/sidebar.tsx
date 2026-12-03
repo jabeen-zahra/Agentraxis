@@ -4,18 +4,15 @@ import { motion } from 'framer-motion';
 import {
   LayoutDashboard,
   Network,
+  FlaskConical,
   Crosshair,
   SlidersHorizontal,
   Play,
-  ScrollText,
   Bot,
   Settings,
   ChevronsLeft,
   ChevronsRight,
   LogOut,
-  BookOpen,
-  Shield,
-  KeyRound,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -30,10 +27,12 @@ interface NavItem {
   icon: React.ElementType;
 }
 
-const NAV_ITEMS: NavItem[] = [
+const NAV: NavItem[] = [
   { label: 'Overview', href: '/dashboard', icon: LayoutDashboard },
+  { label: 'Scenarios', href: '/scenarios', icon: FlaskConical },
   { label: 'Topologies', href: '/range', icon: Network },
-  { label: 'Test Runs', href: '/runs', icon: Play },
+  { label: 'Campaigns', href: '/campaigns', icon: Crosshair },
+  { label: 'Test runs', href: '/runs', icon: Play },
   { label: 'Policies', href: '/profiles', icon: SlidersHorizontal },
   { label: 'Agents', href: '/agents', icon: Bot },
 ];
@@ -103,16 +102,18 @@ export function Sidebar({ mobileOpen, onMobileClose }: SidebarProps) {
           </Link>
         </div>
 
-        <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-4" aria-label="Sidebar">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.href}
-              {...item}
-              active={isActive(item.href)}
-              collapsed={collapsed}
-              onNavigate={onMobileClose}
-            />
-          ))}
+        <nav className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 py-4" aria-label="Sidebar">
+          <div className="flex flex-col gap-0.5">
+            {NAV.map((item) => (
+              <NavLink
+                key={item.href}
+                {...item}
+                active={isActive(item.href)}
+                collapsed={collapsed}
+                onNavigate={onMobileClose}
+              />
+            ))}
+          </div>
         </nav>
 
         {/* Secondary & User Footer */}

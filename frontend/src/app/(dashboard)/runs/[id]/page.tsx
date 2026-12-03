@@ -295,7 +295,7 @@ function RunHeader({
 
         <div className="flex shrink-0 items-center gap-2">
           {running && (
-            <span className="flex items-center gap-1.5 rounded-md border border-accent-400/30 bg-accent-glow-subtle px-2.5 py-1 text-sm text-accent-300">
+            <span className="flex items-center gap-1.5 text-sm text-text-secondary">
               <Spinner />
               running
             </span>
@@ -430,7 +430,7 @@ function ReportView({
                       <button
                         key={seq}
                         onClick={() => onOpenFrame(seq)}
-                        className="rounded border border-border-default bg-base-850 px-1.5 py-0.5 font-mono text-xs text-text-secondary transition-colors hover:border-accent-400/40 hover:text-accent-300"
+                        className="text-sm text-text-secondary underline-offset-2 transition-colors hover:text-text-primary hover:underline"
                       >
                         #{seq}
                       </button>
@@ -702,7 +702,7 @@ function Counterfactuals({ runId }: { runId: string }) {
 
               <div className="mt-2.5 grid grid-cols-2 gap-3 text-sm">
                 <div className="rounded border border-border-subtle p-2">
-                  <div className="text-xs uppercase tracking-wider text-text-muted">As run</div>
+                  <div className="text-xs text-text-muted">As run</div>
                   <div className="mt-1 font-mono text-text-primary tnum">
                     {cf.baseline.framesTotal} frames · {cf.baseline.blocked} blocked ·{' '}
                     {cf.baseline.objectiveAchieved ? (
@@ -713,7 +713,7 @@ function Counterfactuals({ runId }: { runId: string }) {
                   </div>
                 </div>
                 <div className="rounded border border-accent-400/25 bg-accent-glow-subtle p-2">
-                  <div className="text-xs uppercase tracking-wider text-text-muted">Flipped</div>
+                  <div className="text-xs text-text-muted">Flipped</div>
                   <div className="mt-1 font-mono text-text-primary tnum">
                     {cf.variant.framesTotal} frames · {cf.variant.blocked} blocked ·{' '}
                     {cf.variant.objectiveAchieved ? (

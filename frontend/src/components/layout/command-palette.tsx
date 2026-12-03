@@ -67,7 +67,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                   No matching commands or routes.
                 </Command.Empty>
 
-                <Command.Group heading="Navigation" className="text-sm uppercase tracking-wide text-text-muted px-2 py-1.5 font-bold">
+                <Command.Group heading="Navigation" className="text-sm text-text-muted px-2 py-1.5 font-bold">
                   <Command.Item
                     onSelect={() => navigate('/dashboard')}
                     className="flex items-center gap-2.5 rounded-md px-3 py-2 text-xs font-semibold text-text-primary hover:bg-base-800 cursor-pointer"
@@ -90,20 +90,6 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                     Run History
                   </Command.Item>
                   <Command.Item
-                    onSelect={() => navigate('/audit-log')}
-                    className="flex items-center gap-2.5 rounded-md px-3 py-2 text-xs font-semibold text-text-primary hover:bg-base-800 cursor-pointer"
-                  >
-                    <ScrollText className="h-4 w-4 text-success" />
-                    Audit Log
-                  </Command.Item>
-                  <Command.Item
-                    onSelect={() => navigate('/policies')}
-                    className="flex items-center gap-2.5 rounded-md px-3 py-2 text-xs font-semibold text-text-primary hover:bg-base-800 cursor-pointer"
-                  >
-                    <KeyRound className="h-4 w-4 text-steel-400" />
-                    Policies
-                  </Command.Item>
-                  <Command.Item
                     onSelect={() => navigate('/settings')}
                     className="flex items-center gap-2.5 rounded-md px-3 py-2 text-xs font-semibold text-text-primary hover:bg-base-800 cursor-pointer"
                   >
@@ -112,7 +98,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                   </Command.Item>
                 </Command.Group>
 
-                <Command.Group heading="System" className="text-sm uppercase tracking-wide text-text-muted px-2 py-1.5 font-bold mt-2">
+                <Command.Group heading="System" className="text-sm text-text-muted px-2 py-1.5 font-bold mt-2">
                   <Command.Item
                     onSelect={() => {
                       setTheme(theme === 'dark' ? 'light' : 'dark');

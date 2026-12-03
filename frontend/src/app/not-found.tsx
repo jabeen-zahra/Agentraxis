@@ -10,11 +10,11 @@ export default function NotFound() {
         <MonogramLogo size={36} />
       </div>
 
-      <span className="font-mono text-xs font-semibold uppercase tracking-widest text-accent-400">
+      <span className="font-mono text-xs font-semibold text-accent-400">
         404 · BOUNDARY NOT FOUND
       </span>
 
-      <h1 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-text-primary">
+      <h1 className="mt-3 text-3xl sm:text-4xl font-bold text-text-primary">
         Page outside policy domain
       </h1>
 

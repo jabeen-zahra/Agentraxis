@@ -68,7 +68,7 @@ function ScenarioRunnerContent({ scenarioId }: { scenarioId: ScenarioId }) {
             </Link>
           </Button>
           <div>
-            <h2 className="text-xl font-bold tracking-tight text-text-primary">
+            <h2 className="text-xl font-bold text-text-primary">
               {scenario ? scenario.name : 'Scenario Runner'}
             </h2>
             {scenario && (

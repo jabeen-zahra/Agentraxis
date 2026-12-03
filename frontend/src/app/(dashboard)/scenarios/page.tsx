@@ -88,11 +88,11 @@ export default function ScenariosPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-accent-400/20 bg-accent-glow-subtle px-3 py-1 text-xs font-medium text-accent-300 mb-2">
+          <div className="inline-flex items-center gap-2 text-sm font-medium text-text-secondary mb-2">
             <Sliders className="h-3.5 w-3.5" />
             <span>Interactive Threat Workbench & Custom Injector</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-text-primary">
+          <h2 className="text-2xl sm:text-3xl font-bold text-text-primary">
             Security Attack Scenarios
           </h2>
           <p className="mt-1 text-sm text-text-secondary max-w-2xl">
@@ -138,7 +138,7 @@ export default function ScenariosPage() {
                       {getIcon(sc.id)}
                     </div>
                     <div>
-                      <span className="inline-block rounded-md bg-base-900 px-2 py-0.5 text-[10px] font-mono font-semibold text-accent-400 border border-border-subtle">
+                      <span className="text-sm text-text-muted">
                         {meta.owasp}
                       </span>
                     </div>

@@ -94,7 +94,7 @@ export function ControlMatrix({
             <div key={doc.id} className={cn('transition-colors', open && 'bg-base-900/60')}>
               <div className="flex items-start gap-3 px-4 py-3">
                 <span className="mt-0.5 w-7 shrink-0 font-mono text-xs text-text-muted tnum">
-                  {String(doc.order).padStart(2, '0')}
+                  {String(Math.round(doc.order / 10)).padStart(2, '0')}
                 </span>
 
                 <Toggle
@@ -258,7 +258,7 @@ function ConfigEditor({
 
   return (
     <fieldset disabled={readOnly} className="space-y-2 disabled:opacity-55">
-      <legend className="mb-1 text-xs font-semibold uppercase tracking-wider text-text-muted">
+      <legend className="mb-1 text-xs font-semibold text-text-muted">
         Parameters
       </legend>
 

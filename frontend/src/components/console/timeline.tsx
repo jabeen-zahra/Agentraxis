@@ -96,7 +96,7 @@ export function Timeline({
           <section key={group.name}>
             <div className="sticky top-0 z-10 flex items-center gap-2 border-y border-border-subtle bg-base-900/95 px-4 py-1.5">
               <Flag className="h-3 w-3 shrink-0 text-text-muted" aria-hidden="true" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
+              <span className="text-xs font-semibold text-text-secondary">
                 {group.name}
               </span>
               {group.outcome && (

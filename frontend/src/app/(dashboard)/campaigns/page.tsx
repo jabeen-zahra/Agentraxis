@@ -116,14 +116,14 @@ export default function CampaignsPage() {
                 </div>
 
                 <div>
-                  <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-text-muted">Setup</div>
+                  <div className="mb-1 text-xs font-semibold text-text-muted">Setup</div>
                   <p className="border-l-2 border-border-default pl-3 text-sm leading-relaxed text-text-secondary">
                     {active.narrative}
                   </p>
                 </div>
 
                 <div>
-                  <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-text-muted">
+                  <div className="mb-1 text-xs font-semibold text-text-muted">
                     What this run teaches
                   </div>
                   <p className="border-l-2 border-accent-400/40 pl-3 text-sm leading-relaxed text-text-primary">
@@ -194,15 +194,12 @@ export default function CampaignsPage() {
 function PhaseChain({ campaign, catalog }: { campaign: CampaignDoc; catalog: Catalog }) {
   return (
     <div>
-      <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-text-muted">Attack chain</div>
+      <div className="mb-2 text-xs font-semibold text-text-muted">Attack chain</div>
       <ol className="space-y-2">
         {campaign.phases.map((phase, i) => (
           <li key={phase.id} className="relative pl-7">
-            {i < campaign.phases.length - 1 && (
-              <span className="absolute left-[11px] top-6 h-[calc(100%-0.5rem)] w-px bg-border-default" aria-hidden="true" />
-            )}
-            <span className="absolute left-0 top-0.5 flex h-[22px] w-[22px] items-center justify-center rounded-full border border-border-default bg-base-850 font-mono text-xs text-text-muted">
-              {i + 1}
+            <span className="absolute left-0 top-0 text-sm font-medium text-text-muted tnum">
+              {i + 1}.
             </span>
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-sm font-semibold text-text-primary">{phase.name}</span>

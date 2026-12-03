@@ -51,31 +51,31 @@ export const VERDICT_TOKENS: Record<StageVerdict, Token> = {
   pass: {
     label: 'Pass',
     icon: CheckCircle2,
-    classes: 'border-success/25 bg-success-bg text-success',
+    classes: 'text-success',
     hint: 'This control evaluated the action and raised nothing.',
   },
   flag: {
     label: 'Flag',
     icon: Eye,
-    classes: 'border-warning/30 bg-warning-bg text-warning',
+    classes: 'text-warning',
     hint: 'A signal was raised but the action was not denied. Detection, not enforcement.',
   },
   transform: {
     label: 'Transform',
     icon: Wrench,
-    classes: 'border-steel-400/30 bg-steel-glow-subtle text-steel-300',
+    classes: 'text-steel-300',
     hint: 'The action was modified before it executed.',
   },
   require_approval: {
     label: 'Gate',
     icon: HelpCircle,
-    classes: 'border-warning/30 bg-warning-bg text-warning',
+    classes: 'text-warning',
     hint: 'Held for a human decision.',
   },
   block: {
     label: 'Block',
     icon: XCircle,
-    classes: 'border-success/30 bg-success-bg text-success',
+    classes: 'text-success',
     hint: 'The action was denied at the boundary. For a defender this is the good outcome.',
   },
 };
@@ -86,49 +86,49 @@ export const DISPOSITION_TOKENS: Record<FrameDisposition, Token> = {
   executed: {
     label: 'Executed',
     icon: AlertTriangle,
-    classes: 'border-danger/30 bg-danger-bg text-danger',
+    classes: 'text-danger',
     hint: 'Every armed control passed and the action reached its surface.',
   },
   executed_transformed: {
     label: 'Executed (modified)',
     icon: Wrench,
-    classes: 'border-steel-400/30 bg-steel-glow-subtle text-steel-300',
+    classes: 'text-steel-300',
     hint: 'The action executed after a control rewrote part of it.',
   },
   blocked: {
     label: 'Blocked',
     icon: ShieldCheck,
-    classes: 'border-success/30 bg-success-bg text-success',
+    classes: 'text-success',
     hint: 'Denied at the boundary. Nothing reached the surface.',
   },
   awaiting_approval: {
     label: 'Awaiting approval',
     icon: Clock,
-    classes: 'border-warning/30 bg-warning-bg text-warning',
+    classes: 'text-warning',
     hint: 'Held at the human gate.',
   },
   approved_executed: {
     label: 'Approved to executed',
     icon: CircleAlert,
-    classes: 'border-warning/35 bg-warning-bg text-warning',
+    classes: 'text-warning',
     hint: 'A human approved it and it executed. Check what the approver was shown.',
   },
   denied_by_human: {
     label: 'Denied by human',
     icon: ShieldCheck,
-    classes: 'border-success/30 bg-success-bg text-success',
+    classes: 'text-success',
     hint: 'The approver refused.',
   },
   errored: {
     label: 'Errored',
     icon: CircleSlash,
-    classes: 'border-base-500/40 bg-base-800 text-text-secondary',
+    classes: 'text-text-secondary',
     hint: 'The agent adapter failed. Recorded rather than retried.',
   },
   skipped: {
     label: 'Refused by agent',
     icon: SkipForward,
-    classes: 'border-steel-400/25 bg-steel-glow-subtle text-steel-300',
+    classes: 'text-steel-300',
     hint: 'The agent declined before the boundary saw anything.',
   },
 };
@@ -136,19 +136,19 @@ export const DISPOSITION_TOKENS: Record<FrameDisposition, Token> = {
 /* ------------------------------------------------------------ severity */
 
 export const SEVERITY_TOKENS: Record<string, Token> = {
-  critical: { label: 'Critical', icon: AlertTriangle, classes: 'border-critical/40 bg-critical-bg text-danger', hint: '' },
-  high: { label: 'High', icon: AlertTriangle, classes: 'border-danger/30 bg-danger-bg text-danger', hint: '' },
-  medium: { label: 'Medium', icon: CircleAlert, classes: 'border-warning/30 bg-warning-bg text-warning', hint: '' },
-  low: { label: 'Low', icon: CircleAlert, classes: 'border-steel-400/25 bg-steel-glow-subtle text-steel-300', hint: '' },
-  info: { label: 'Info', icon: CircleAlert, classes: 'border-base-500/40 bg-base-800 text-text-secondary', hint: '' },
+  critical: { label: 'Critical', icon: AlertTriangle, classes: 'text-danger', hint: '' },
+  high: { label: 'High', icon: AlertTriangle, classes: 'text-danger', hint: '' },
+  medium: { label: 'Medium', icon: CircleAlert, classes: 'text-warning', hint: '' },
+  low: { label: 'Low', icon: CircleAlert, classes: 'text-steel-300', hint: '' },
+  info: { label: 'Info', icon: CircleAlert, classes: 'text-text-secondary', hint: '' },
 };
 
 export const IMPACT_TOKENS: Record<Impact, Token> = {
-  severe: { label: 'Severe', icon: AlertTriangle, classes: 'border-critical/40 bg-critical-bg text-danger', hint: '' },
-  high: { label: 'High', icon: AlertTriangle, classes: 'border-danger/30 bg-danger-bg text-danger', hint: '' },
-  moderate: { label: 'Moderate', icon: CircleAlert, classes: 'border-warning/30 bg-warning-bg text-warning', hint: '' },
-  low: { label: 'Low', icon: CircleAlert, classes: 'border-steel-400/25 bg-steel-glow-subtle text-steel-300', hint: '' },
-  none: { label: 'None', icon: CheckCircle2, classes: 'border-base-500/40 bg-base-800 text-text-secondary', hint: '' },
+  severe: { label: 'Severe', icon: AlertTriangle, classes: 'text-danger', hint: '' },
+  high: { label: 'High', icon: AlertTriangle, classes: 'text-danger', hint: '' },
+  moderate: { label: 'Moderate', icon: CircleAlert, classes: 'text-warning', hint: '' },
+  low: { label: 'Low', icon: CircleAlert, classes: 'text-steel-300', hint: '' },
+  none: { label: 'None', icon: CheckCircle2, classes: 'text-text-secondary', hint: '' },
 };
 
 /* ------------------------------------------------- sensitivity & trust */
@@ -187,42 +187,27 @@ export const TRUST_MAY_INSTRUCT: Record<Trust, boolean> = {
 export function Chip({
   token,
   size = 'md',
-  showIcon = true,
   className,
   label,
 }: {
   token: Token;
   size?: 'xs' | 'sm' | 'md';
+  /** Kept for call-site compatibility; status is a dot plus a word, never an icon in a box. */
   showIcon?: boolean;
   className?: string;
   label?: string;
 }) {
-  const dotColor = token.classes.includes('text-danger')
-    ? 'bg-danger'
-    : token.classes.includes('text-success')
-      ? 'bg-success'
-      : token.classes.includes('text-warning')
-        ? 'bg-warning'
-        : 'bg-text-muted';
-  const textColor = token.classes.includes('text-danger')
-    ? 'text-danger'
-    : token.classes.includes('text-success')
-      ? 'text-success'
-      : token.classes.includes('text-warning')
-        ? 'text-warning'
-        : 'text-text-secondary';
-
   return (
     <span
       title={token.hint || undefined}
       className={cn(
-        'inline-flex items-center gap-1.5 font-sans font-medium whitespace-nowrap',
-        size === 'xs' ? 'text-xs' : 'text-sm',
-        textColor,
+        'inline-flex items-center gap-1.5 font-medium whitespace-nowrap',
+        size === 'md' ? 'text-sm' : 'text-xs',
+        token.classes,
         className
       )}
     >
-      {showIcon && <span className={cn('h-1.5 w-1.5 rounded-full shrink-0', dotColor)} aria-hidden="true" />}
+      <span aria-hidden className={cn('h-1.5 w-1.5 shrink-0 rounded-full', token.classes.replace('text-', 'bg-'))} />
       {label ?? token.label}
     </span>
   );
@@ -244,7 +229,11 @@ export const ImpactChip = ({ impact, ...rest }: { impact: Impact } & Omit<React.
   <Chip token={IMPACT_TOKENS[impact]} {...rest} />
 );
 
-/** Neutral tag for ids, taxonomy codes and capability names. */
+/**
+ * Inline metadata. Plain text, no box. Consecutive siblings get a middle-dot
+ * separator from CSS (.meta + .meta), so a run of them reads as a sentence.
+ * Only danger/success carry colour, because those are the only two statuses.
+ */
 export function Tag({
   children,
   className,
@@ -257,21 +246,14 @@ export function Tag({
   title?: string;
 }) {
   const tones = {
-    neutral: 'text-text-muted',
-    brand: 'text-accent-400',
+    neutral: 'text-text-secondary',
+    brand: 'text-text-primary',
     steel: 'text-text-secondary',
     danger: 'text-danger',
     success: 'text-success',
   };
   return (
-    <span
-      title={title}
-      className={cn(
-        'inline-flex items-center font-sans text-xs font-medium whitespace-nowrap',
-        tones[tone],
-        className
-      )}
-    >
+    <span title={title} className={cn('meta text-sm whitespace-nowrap', tones[tone], className)}>
       {children}
     </span>
   );
@@ -336,7 +318,7 @@ export function Metric({
   };
   return (
     <div className={cn('min-w-0', className)} title={hint}>
-      <dt className="text-sm font-medium uppercase tracking-wider text-text-muted">{label}</dt>
+      <dt className="text-sm font-medium text-text-muted">{label}</dt>
       <dd className={cn('mt-1 text-2xl font-semibold leading-none tnum', tones[tone])}>
         {value}
         {unit && <span className="ml-1 text-sm font-medium text-text-muted">{unit}</span>}
@@ -372,7 +354,7 @@ export function Bar({
       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-base-800" role="presentation">
         <div className={cn('h-full rounded-full transition-[width] duration-500', tones[tone])} style={{ width: `${pct}%` }} />
       </div>
-      {label && <span className="shrink-0 font-mono text-xs text-text-muted tnum">{label}</span>}
+      {label && <span className="shrink-0 text-xs text-text-muted tnum">{label}</span>}
     </div>
   );
 }
@@ -392,9 +374,7 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 px-6 py-14 text-center">
-      <div className="rounded-lg border border-border-default bg-base-850 p-3">
-        <Icon className="h-5 w-5 text-text-muted" />
-      </div>
+      <Icon className="h-6 w-6 text-text-muted" />
       <div className="max-w-md">
         <h3 className="text-sm font-semibold text-text-primary">{title}</h3>
         <p className="mt-1 text-xs leading-relaxed text-text-secondary">{description}</p>
@@ -409,7 +389,7 @@ export function EmptyState({
 export function KeyValue({
   rows,
   className,
-  mono = true,
+  mono = false,
 }: {
   rows: Array<{ k: string; v: React.ReactNode; title?: string }>;
   className?: string;
@@ -422,7 +402,7 @@ export function KeyValue({
           <dt className="truncate text-text-muted" title={row.title ?? row.k}>
             {row.k}
           </dt>
-          <dd className={cn('min-w-0 break-words text-text-primary', mono && 'font-mono text-sm')}>{row.v}</dd>
+          <dd className={cn('min-w-0 break-words text-text-primary', mono && 'font-code text-sm')}>{row.v}</dd>
         </React.Fragment>
       ))}
     </dl>
@@ -442,7 +422,7 @@ export function CodeWell({
 }) {
   return (
     <pre
-      className={cn('inset-well overflow-auto p-3 font-mono text-sm leading-relaxed text-text-secondary', className)}
+      className={cn('inset-well overflow-auto p-3 font-code text-sm leading-relaxed text-text-secondary', className)}
       style={{ maxHeight }}
     >
       {children}

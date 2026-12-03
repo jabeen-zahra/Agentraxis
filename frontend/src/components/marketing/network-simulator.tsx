@@ -760,7 +760,7 @@ export function InteractiveNetworkSimulator({
               >
                 <div
                   className={cn(
-                    'flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-mono font-semibold border shadow-lg whitespace-nowrap',
+                    'flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-mono font-semibold border shadow-lg whitespace-nowrap',
                     isDeniedNow
                       ? 'bg-danger/95 border-danger text-white'
                       : isAllowedNow
@@ -918,20 +918,18 @@ export function InteractiveNetworkSimulator({
                       )}
                       <div className="min-w-0">
                         <div className="text-xs font-semibold text-text-primary truncate">{pkt.title}</div>
-                        <div className="text-[11px] font-mono text-text-muted truncate">
+                        <div className="text-xs font-mono text-text-muted truncate">
                           {pkt.from} → {pkt.to} · {pkt.tool}
                         </div>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2.5 shrink-0">
-                      <span className="text-[11px] font-mono text-text-muted tabular-nums">{pkt.latencyMs}ms</span>
+                      <span className="text-xs font-mono text-text-muted tabular-nums">{pkt.latencyMs}ms</span>
                       <span
                         className={cn(
-                          'rounded-md px-2 py-0.5 text-[11px] font-medium capitalize',
-                          denied
-                            ? 'bg-danger-bg text-danger'
-                            : 'bg-success-bg text-success'
+                          'text-sm font-medium capitalize',
+                          denied ? 'text-danger' : 'text-success'
                         )}
                       >
                         {pkt.decision}
@@ -953,7 +951,7 @@ export function InteractiveNetworkSimulator({
                 {selectedPacket.reason}
               </div>
               <div className="rounded-md border border-slate-800 bg-[#060608] p-3 shadow-inner">
-                <pre className="text-[11px] font-mono text-steel-300 overflow-x-auto leading-relaxed">
+                <pre className="text-xs font-code text-steel-300 overflow-x-auto leading-relaxed">
                   {JSON.stringify(selectedPacket.payload, null, 2)}
                 </pre>
               </div>
@@ -972,7 +970,7 @@ export function InteractiveNetworkSimulator({
               <Terminal className="h-3.5 w-3.5 text-accent-400" />
               <span>Live Feed</span>
             </div>
-            <span className="flex items-center gap-1.5 text-[10px] font-mono text-success font-medium">
+            <span className="flex items-center gap-1.5 text-xs font-mono text-success font-medium">
               <span className="h-1.5 w-1.5 rounded-full bg-success" />
               WS:8000
             </span>
@@ -987,12 +985,12 @@ export function InteractiveNetworkSimulator({
                 <span className="h-2 w-2 rounded-full bg-warning/80" />
                 <span className="h-2 w-2 rounded-full bg-success/80" />
               </div>
-              <span className="text-[10px] font-mono text-slate-400">runtime_events.log</span>
+              <span className="text-xs font-mono text-slate-400">runtime_events.log</span>
             </div>
 
             <div
               ref={terminalRef}
-              className="h-44 overflow-y-auto p-3 font-mono text-[11px] leading-relaxed text-slate-300"
+              className="h-44 overflow-y-auto p-3 font-mono text-xs leading-relaxed text-slate-300"
             >
               {visibleLog.length === 0 ? (
                 <span className="text-slate-400">$ awaiting simulation start…</span>
@@ -1009,7 +1007,7 @@ export function InteractiveNetworkSimulator({
                       <span className="text-slate-400">[{String(pkt.latencyMs).padStart(3, '0')}ms]</span>{' '}
                       <span
                         className={cn(
-                          'px-1 py-0.5 rounded text-[10px] font-bold',
+                          'px-1 py-0.5 rounded text-xs font-bold',
                           pkt.decision === 'denied'
                             ? 'text-danger bg-danger/15'
                             : 'text-success bg-success/15'

@@ -146,7 +146,7 @@ function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1.5 text-xs font-medium text-success shadow-sm">
+            <div className="inline-flex items-center gap-2 text-sm font-medium text-success">
               <span className="h-2 w-2 rounded-full bg-success" />
               <span>All Boundary Interceptors Operational</span>
             </div>
@@ -159,7 +159,7 @@ function Footer() {
         {/* 4 Multi-Column Directory */}
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 py-12">
           <div>
-            <h3 className="text-xs font-bold text-text-primary uppercase tracking-widest mb-4">
+            <h3 className="text-xs font-bold text-text-primary mb-4">
               Attack Scenarios
             </h3>
             <ul className="space-y-2.5 text-xs text-text-muted">
@@ -188,7 +188,7 @@ function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-bold text-text-primary uppercase tracking-widest mb-4">
+            <h3 className="text-xs font-bold text-text-primary mb-4">
               Defensive Engine
             </h3>
             <ul className="space-y-2.5 text-xs text-text-muted">
@@ -211,7 +211,7 @@ function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-bold text-text-primary uppercase tracking-widest mb-4">
+            <h3 className="text-xs font-bold text-text-primary mb-4">
               Standards & Specs
             </h3>
             <ul className="space-y-2.5 text-xs text-text-muted">
@@ -231,18 +231,13 @@ function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-bold text-text-primary uppercase tracking-widest mb-4">
+            <h3 className="text-xs font-bold text-text-primary mb-4">
               Platform & Tools
             </h3>
             <ul className="space-y-2.5 text-xs text-text-muted">
               <li>
                 <Link href="/range" className="hover:text-text-primary transition-colors">
                   Range &mdash; topologies
-                </Link>
-              </li>
-              <li>
-                <Link href="/library" className="hover:text-text-primary transition-colors">
-                  Technique library
                 </Link>
               </li>
               <li>

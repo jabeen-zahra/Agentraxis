@@ -1,17 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import '@/app/globals.css';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-jakarta',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains',
   display: 'swap',
 });
 
@@ -77,7 +71,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
-      className={`h-full antialiased ${jakarta.variable} ${jetbrainsMono.variable}`}
+      className={`h-full antialiased ${jakarta.variable}`}
       suppressHydrationWarning
     >
       <body

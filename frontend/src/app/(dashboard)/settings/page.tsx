@@ -93,7 +93,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-8 max-w-3xl">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight text-text-primary">Settings</h2>
+        <h2 className="text-2xl font-bold text-text-primary">Settings</h2>
         <p className="mt-1 text-sm text-text-secondary">
           Manage your profile, appearance, simulation defaults, and local test data.
         </p>
@@ -112,7 +112,7 @@ export default function SettingsPage() {
           <div className="min-w-0">
             <div className="text-sm font-semibold text-text-primary truncate">{user?.name || 'Loading...'}</div>
             <div className="text-xs text-text-muted truncate">{user?.email}</div>
-            <div className="mt-1 text-sm uppercase tracking-wide text-accent-400 font-semibold">
+            <div className="mt-1 text-sm text-accent-400 font-semibold">
               {user?.role || 'tester'}
             </div>
           </div>
@@ -225,7 +225,7 @@ export default function SettingsPage() {
           <div>
             <div className="text-sm font-semibold text-text-primary">Reset simulation data</div>
             <p className="mt-1 text-xs text-text-secondary">
-              Clears all stored runs, steps, and audit events, and restores the seeded scenarios and policies.
+              Clears all stored runs, steps, and audit events, and restores the seeded topologies and policies.
             </p>
             {resetError && <p className="mt-2 text-xs text-danger">{resetError}</p>}
           </div>
@@ -267,7 +267,7 @@ export default function SettingsPage() {
                 key={item.label}
                 className="rounded-lg border border-border-subtle bg-surface-secondary/40 px-3 py-2 text-center"
               >
-                <div className="text-xs text-text-muted uppercase tracking-wider">{item.label}</div>
+                <div className="text-xs text-text-muted">{item.label}</div>
                 <div className="text-xs font-semibold text-text-primary mt-0.5">{item.val}</div>
               </div>
             ))}

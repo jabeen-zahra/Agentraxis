@@ -362,7 +362,7 @@ export function TopologyGraph({
       </svg>
 
       {!compact && (
-        <div className="pointer-events-none absolute bottom-2 left-2 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-border-subtle bg-surface-card/90 px-2.5 py-1.5">
+        <div className="pointer-events-none absolute bottom-2 left-2 flex flex-wrap items-center gap-x-3 gap-y-1 bg-surface-card/90 px-1 py-1">
           {(['tool_call', 'tool_result', 'egress', 'memory_rw', 'approval'] as ChannelKind[]).map((kind) => (
             <span key={kind} className="flex items-center gap-1.5 text-micro text-text-muted">
               <span className="h-px w-4" style={{ background: CHANNEL_STYLE[kind].stroke }} />
@@ -420,8 +420,8 @@ export function NodeInspector({ node, findings }: { node: TopologyNode; findings
       )}
 
       <div>
-        <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-text-muted">Configuration</div>
-        <pre className="inset-well max-h-80 overflow-auto p-2.5 font-mono text-xs leading-relaxed text-text-secondary">
+        <div className="mb-1.5 text-xs font-semibold text-text-muted">Configuration</div>
+        <pre className="inset-well max-h-80 overflow-auto p-2.5 font-code text-xs leading-relaxed text-text-secondary">
           {JSON.stringify(rest, null, 2)}
         </pre>
       </div>

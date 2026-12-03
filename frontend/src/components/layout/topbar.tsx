@@ -11,15 +11,12 @@ interface TopbarProps {
 
 const PAGE_TITLES: Record<string, string> = {
   '/dashboard': 'Overview',
-  '/scenarios': 'Attack Scenarios',
-  '/policies': 'Security Policies',
-  '/range': 'Cyber Range',
-  '/profiles': 'Security Postures',
-  '/agents': 'Agent Endpoints',
-  '/campaigns': 'Attack Campaigns',
-  '/library': 'Technique Library',
-  '/runs': 'Run Telemetry',
-  '/audit-log': 'Frame Audit Log',
+  '/scenarios': 'Scenarios',
+  '/range': 'Topologies',
+  '/profiles': 'Policies',
+  '/agents': 'Agents',
+  '/campaigns': 'Campaigns',
+  '/runs': 'Test runs',
   '/settings': 'Settings',
 };
 
@@ -46,7 +43,7 @@ export function Topbar({ onMobileMenuClick, onOpenCommandPalette }: TopbarProps)
           <Menu className="h-4 w-4" />
         </button>
 
-        <h1 className="text-sm font-semibold text-text-primary tracking-tight">
+        <h1 className="text-sm font-semibold text-text-primary">
           {getTitle()}
         </h1>
       </div>
@@ -58,7 +55,7 @@ export function Topbar({ onMobileMenuClick, onOpenCommandPalette }: TopbarProps)
         >
           <Search className="h-3.5 w-3.5 text-text-muted" />
           <span className="hidden sm:inline">Search...</span>
-          <kbd className="hidden rounded bg-base-800 px-1.5 py-0.5 text-xs font-mono text-text-muted sm:inline-block border border-border-default">
+          <kbd className="hidden text-xs text-text-muted sm:inline-block">
             ⌘K
           </kbd>
         </button>

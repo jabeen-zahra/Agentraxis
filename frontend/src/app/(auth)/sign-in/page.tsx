@@ -47,7 +47,7 @@ export default function SignInPage() {
           transition={{ duration: 0.35 }}
           className="w-full max-w-[390px]"
         >
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-text-primary">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-text-primary">
             Welcome back
           </h1>
           <p className="mt-2 text-sm text-text-secondary">
@@ -56,7 +56,7 @@ export default function SignInPage() {
 
           <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5">
+              <label className="block text-xs font-semibold text-text-muted mb-1.5">
                 Email Address
               </label>
               <input
@@ -71,7 +71,7 @@ export default function SignInPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-1.5">
+              <label className="block text-xs font-semibold text-text-muted mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -132,11 +132,11 @@ export default function SignInPage() {
 
         {/* Top Floating Brand Pill */}
         <div className="relative z-10 flex items-center justify-between">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border-default bg-surface-card/70 px-3.5 py-1.5 text-xs font-semibold text-text-secondary shadow-sm">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-text-secondary">
             <CrestLogo size={16} />
             <span>AgentRaxis Gateway 2.0</span>
           </div>
-          <span className="flex items-center gap-1.5 text-sm font-mono text-success">
+          <span className="flex items-center gap-1.5 text-sm text-success">
             <span className="h-1.5 w-1.5 rounded-full bg-success" />
             Interceptors Active
           </span>
@@ -153,28 +153,12 @@ export default function SignInPage() {
             </div>
 
             <div className="text-center space-y-2 mb-8">
-              <h3 className="text-lg font-bold text-text-primary tracking-tight">
+              <h3 className="text-lg font-bold text-text-primary">
                 Deterministic Policy Gateway
               </h3>
               <p className="text-xs text-text-secondary leading-relaxed">
                 Evaluating runtime tool calls outside the LLM context to prevent prompt injection and unauthorized execution.
               </p>
-            </div>
-
-            {/* Live Metrics Grid */}
-            <div className="grid grid-cols-3 gap-3 border-t border-border-subtle pt-6 text-center">
-              <div>
-                <div className="text-lg font-extrabold text-accent-400 font-mono">&lt;1.2ms</div>
-                <div className="text-xs text-text-muted uppercase tracking-wider mt-0.5">Latency</div>
-              </div>
-              <div>
-                <div className="text-lg font-extrabold text-steel-400 font-mono">100%</div>
-                <div className="text-xs text-text-muted uppercase tracking-wider mt-0.5">Fail-Closed</div>
-              </div>
-              <div>
-                <div className="text-lg font-extrabold text-text-primary font-mono">Zero</div>
-                <div className="text-xs text-text-muted uppercase tracking-wider mt-0.5">Leakage</div>
-              </div>
             </div>
           </div>
         </div>

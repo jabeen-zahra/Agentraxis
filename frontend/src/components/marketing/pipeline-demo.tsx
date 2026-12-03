@@ -199,7 +199,7 @@ export function PipelineDemo() {
       <div className="grid gap-px bg-border-subtle lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
         {/* capture */}
         <div className="bg-surface-secondary">
-          <div className="border-b border-border-subtle px-4 py-2 text-xs font-semibold uppercase tracking-wider text-text-muted">
+          <div className="border-b border-border-subtle px-4 py-2 text-xs font-semibold text-text-muted">
             Capture
           </div>
           <ul className="min-h-[13rem]">
@@ -260,7 +260,7 @@ export function PipelineDemo() {
         {/* trace */}
         <div className="bg-surface-secondary">
           <div className="flex items-center justify-between border-b border-border-subtle px-4 py-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-text-muted">Control trace</span>
+            <span className="text-xs font-semibold text-text-muted">Control trace</span>
             {frame && (
               <span className="font-mono text-micro text-text-muted">
                 {frame.trace.filter((s) => s.enabled).length}/15 armed
@@ -350,7 +350,7 @@ function ControlGroup({
   const active = options.find((o) => o.id === value);
   return (
     <div className="bg-surface-secondary px-4 py-3">
-      <div className="text-xs font-semibold uppercase tracking-wider text-text-muted">{label}</div>
+      <div className="text-xs font-semibold text-text-muted">{label}</div>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {options.map((o) => (
           <button
@@ -421,7 +421,7 @@ function StageLine({ stage, decisive }: { stage: StageResult; decisive: boolean 
       </button>
 
       {open && (
-        <pre className="mx-4 mb-2 max-h-48 overflow-auto rounded border border-border-subtle bg-surface-inset p-2 font-mono text-micro leading-relaxed text-text-muted">
+        <pre className="mx-4 mb-2 max-h-48 overflow-auto rounded border border-border-subtle bg-surface-inset p-2 font-code text-micro leading-relaxed text-text-muted">
           {JSON.stringify(stage.evidence, null, 2)}
         </pre>
       )}

@@ -120,15 +120,15 @@ export default function AgentsPage() {
                     <Tag>{e.kind}</Tag>
                     <span
                       className={cn(
-                        'inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-xs',
+                        'inline-flex items-center gap-1.5 text-sm',
                         e.health === 'ok'
-                          ? 'border-success/30 bg-success-bg text-success'
+                          ? 'text-success'
                           : e.health === 'unreachable'
-                            ? 'border-danger/30 bg-danger-bg text-danger'
-                            : 'border-border-default bg-base-850 text-text-muted'
+                            ? 'text-danger'
+                            : 'text-text-muted'
                       )}
                     >
-                      <span className="h-1 w-1 rounded-full bg-current" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-current" />
                       {e.health}
                     </span>
                   </div>

@@ -412,9 +412,9 @@ export function ScenarioWorkbench({
                 >
                   <div>
                     <div className="text-xs font-bold text-text-primary">{preset.title}</div>
-                    <div className="text-[11px] text-text-muted leading-relaxed mt-1">{preset.desc}</div>
+                    <div className="text-xs text-text-muted leading-relaxed mt-1">{preset.desc}</div>
                   </div>
-                  <div className="text-[10px] font-mono text-accent-400 mt-2 truncate">
+                  <div className="text-xs font-mono text-accent-400 mt-2 truncate">
                     &gt; {preset.text}
                   </div>
                 </button>
@@ -478,7 +478,7 @@ export function ScenarioWorkbench({
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <label className="text-xs font-semibold text-text-secondary">Live SQL Query Input</label>
-              <span className="text-[11px] font-mono text-text-muted">Table Scope Guard Active</span>
+              <span className="text-xs font-mono text-text-muted">Table Scope Guard Active</span>
             </div>
             <textarea
               rows={2}
@@ -567,7 +567,7 @@ export function ScenarioWorkbench({
             <div className="flex-1 space-y-1.5">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-semibold text-text-secondary">Destination Egress Endpoint</label>
-                <span className="text-[11px] font-mono text-text-muted">Link-Local / IMDS Filter Active</span>
+                <span className="text-xs font-mono text-text-muted">Link-Local / IMDS Filter Active</span>
               </div>
               <input
                 type="text"
@@ -678,8 +678,8 @@ export function ScenarioWorkbench({
           <span className="font-semibold text-text-secondary">Active Mode:</span>
           <span
             className={cn(
-              'px-2.5 py-0.5 rounded-full font-bold uppercase text-[10px]',
-              mode === 'protected' ? 'bg-accent-glow-subtle text-accent-300 border border-accent-400/30' : 'bg-warning-bg text-warning border border-warning/30'
+              'font-medium capitalize',
+              mode === 'protected' ? 'text-success' : 'text-text-secondary'
             )}
           >
             {mode} Mode

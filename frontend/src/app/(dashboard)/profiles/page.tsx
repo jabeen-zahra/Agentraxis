@@ -117,7 +117,7 @@ export default function ProfilesPage() {
 
             {p.disarmed && p.disarmed.length > 0 && p.disarmed.length < catalogue.length && (
               <div className="mt-3 border-t border-border-subtle pt-2.5">
-                <div className="mb-1 text-xs uppercase tracking-wider text-text-muted">Disarmed</div>
+                <div className="mb-1 text-xs text-text-muted">Disarmed</div>
                 <div className="flex flex-wrap gap-1">
                   {p.disarmed.map((c) => (
                     <Tag key={c} tone="danger">
